@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BedDouble, Box, Check, ChevronLeft, ChevronRight, Maximize2, Users, X } from "lucide-react";
+import { ArrowRight, BedDouble, Box, Check, ChevronLeft, ChevronRight, Maximize2, Users, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { publishedRooms } from "@/lib/hotel-data";
+import { BackLink } from "@/components/BackLink";
 
 const details: Record<string, { label: string; description: string; amenities: string[] }> = {
   penthouse: { label: "The signature residence", description: "An expansive skyline retreat with panoramic views, generous living areas and refined contemporary finishes.", amenities: ["Continental breakfast", "High-speed Wi-Fi", "Air conditioning", "Private living spaces"] },
@@ -48,7 +49,7 @@ export function RoomExplorer({ inventory = [] }: { inventory?: InventorySummary[
     setRotation(rotation + direction * 14);
   }
   return <main className="rooms-page">
-    <header><Link href="/"><ArrowLeft /> Hotel home</Link><div><small>SIX DISTINCTIVE WAYS TO STAY</small><h1>Rooms with a<br /><em>sense of place.</em></h1><p>Explore every accommodation category currently published by Hotel Le&apos; Confidentiel. Rates are indicative and confirmed for your selected dates.</p></div><div className="room-header-stat"><strong>84+</strong><span>rooms and a<br />signature penthouse</span></div></header>
+    <header><BackLink fallback="/">Hotel home</BackLink><div><small>SIX DISTINCTIVE WAYS TO STAY</small><h1>Rooms with a<br /><em>sense of place.</em></h1><p>Explore every accommodation category currently published by Hotel Le&apos; Confidentiel. Rates are indicative and confirmed for your selected dates.</p></div><div className="room-header-stat"><strong>84+</strong><span>rooms and a<br />signature penthouse</span></div></header>
     <section className="catalogue-grid">{publishedRooms.map((room, index) => { const live = inventory.find(item => item.categorySlug === room.slug); return <article key={room.slug}>
       <div className="catalogue-image"><Image src={room.mediaUrl} alt={room.name} fill sizes="(max-width:700px) 100vw, 33vw" /><span>0{index + 1}</span><i>{roomGalleries[room.slug].length} verified views</i><button onClick={() => openRoom(room)}><Box /> {live?.panorama ? "Spatial tour available" : "All-angle preview"}</button></div>
       <div className="catalogue-copy"><small>{details[room.slug].label}</small><h2>{room.name}</h2><p>{details[room.slug].description}</p><div className="amenity-line"><span><Users /> Up to {room.maxGuests} guests</span><span><BedDouble /> Breakfast included</span></div><div className="room-price"><span>From</span><strong>UGX {room.ugx.toLocaleString()}</strong><small>or USD {room.usd} per night</small></div><div className="catalogue-actions"><button onClick={() => openRoom(room)}>Explore room <Maximize2 /></button><Link href={`/book?room=${room.slug}`}>Book this room <ArrowRight /></Link></div></div>

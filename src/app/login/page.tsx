@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { BackLink } from "@/components/BackLink";
 import { FormEvent, useState } from "react";
 import "./login.css";
 
@@ -25,13 +26,13 @@ export default function LoginPage() {
     <section className="login-visual">
       <Image src="/images/experiences/pool.jpg" alt="Hotel Le' Confidentiel pool terrace" fill priority sizes="55vw" />
       <div className="login-shade" />
-      <Link href="/"><ArrowLeft /> Return to hotel</Link>
+      <BackLink fallback="/">Return to hotel</BackLink>
       <div><p>YOUR STAY, BEAUTIFULLY CONNECTED</p><h1>Welcome back<br /><em>to your sanctuary.</em></h1><span>Manage reservations, preferences, dining and every detail of your stay.</span></div>
     </section>
     <section className="login-form-wrap">
       <Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={170} height={95} loading="eager" fetchPriority="high" style={{ width: 170, height: "auto" }} />
       <div className="login-form">
-        <Link className="form-back" href="/"><ArrowLeft /> Back to website</Link>
+        <BackLink className="form-back" fallback="/">Back to website</BackLink>
         <small>GUEST & TEAM PORTAL</small><h2>Sign in</h2><p>Use your registered email to continue.</p>
         <form onSubmit={submit}>
           <label>Email address<div><Mail /><input name="email" type="email" autoComplete="email" required placeholder="name@example.com" /></div></label>

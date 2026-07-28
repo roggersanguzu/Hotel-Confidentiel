@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, LockKeyhole, Mail, Phone, UserRound } from "lucide-react";
+import { ArrowRight, LockKeyhole, Mail, Phone, UserRound } from "lucide-react";
+import { BackLink } from "@/components/BackLink";
 import { FormEvent, useState } from "react";
 import "../login/login.css";
 
@@ -18,11 +19,11 @@ export default function RegisterPage() {
     window.location.href = "/dashboard";
   }
   return <main className="login-page register-page">
-    <section className="login-visual"><Image src="/images/rooms/executive.jpg" alt="Executive room at Hotel Le' Confidentiel" fill priority sizes="55vw" /><div className="login-shade" /><Link href="/"><ArrowLeft /> Return to hotel</Link><div><p>YOUR CONFIDENTIEL JOURNEY</p><h1>Make every stay<br /><em>feel like yours.</em></h1><span>Save preferences, manage reservations and enjoy a more personal welcome.</span></div></section>
+    <section className="login-visual"><Image src="/images/rooms/executive.jpg" alt="Executive room at Hotel Le' Confidentiel" fill priority sizes="55vw" /><div className="login-shade" /><BackLink fallback="/">Return to hotel</BackLink><div><p>YOUR CONFIDENTIEL JOURNEY</p><h1>Make every stay<br /><em>feel like yours.</em></h1><span>Save preferences, manage reservations and enjoy a more personal welcome.</span></div></section>
     <section className="login-form-wrap">
       <Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={170} height={95} loading="eager" fetchPriority="high" style={{ width: 170, height: "auto" }} />
       <div className="login-form register-form">
-        <Link className="form-back" href="/login"><ArrowLeft /> Back to sign in</Link>
+        <BackLink className="form-back" fallback="/login">Back to sign in</BackLink>
         <small>CREATE A GUEST ACCOUNT</small><h2>Join us</h2><p>Registration is for hotel guests. Team accounts are managed internally.</p>
         <form onSubmit={submit}>
           <label>Full name<div><UserRound /><input name="name" required autoComplete="name" /></div></label>

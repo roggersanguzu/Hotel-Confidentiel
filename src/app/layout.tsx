@@ -7,6 +7,7 @@ import "./dashboard-themes.css";
 import "./interaction-motion.css";
 import { I18nProvider } from "@/components/I18nProvider";
 import { AppThemeControl } from "@/components/AppThemeControl";
+import { BackNavigationEnhancer } from "@/components/BackNavigationEnhancer";
 
 const display = Cormorant_Garamond({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] });
 const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning><body><I18nProvider><AppThemeControl />{children}</I18nProvider></body></html>;
+  return <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning><body><I18nProvider><AppThemeControl /><BackNavigationEnhancer />{children}</I18nProvider></body></html>;
 }
