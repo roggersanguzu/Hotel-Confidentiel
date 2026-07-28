@@ -4,7 +4,11 @@ import { Room } from "@/models/Room";
 import { RoomExplorer } from "./room-explorer";
 import "./rooms.css";
 
-export const metadata: Metadata = { title: "Rooms & Suites | Hotel Le' Confidentiel", description: "Explore six published room and suite categories at Hotel Le' Confidentiel in Arua." };
+export const metadata: Metadata = {
+  title: "Rooms & Suites", description: "Explore six published room and suite categories at Hotel Le' Confidentiel in Arua.",
+  alternates: { canonical: "/rooms" },
+  openGraph: { title: "Rooms & Suites at Hotel Le' Confidentiel", description: "Explore verified accommodation categories, room views and indicative rates in Arua.", url: "/rooms", images: ["/images/rooms/penthouse.jpg"] },
+};
 export const dynamic = "force-dynamic";
 
 export default async function RoomsPage() {

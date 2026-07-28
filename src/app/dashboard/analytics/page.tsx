@@ -1,9 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, BarChart3, CalendarDays, CircleDollarSign, MessageSquareText, TrendingUp, Users } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { getDashboardData } from "@/lib/dashboard-data";
 import "./analytics.css";
+
+export const metadata: Metadata = { title: "Executive Analytics" };
 
 export default async function AnalyticsPage() {
   const session = await getSession();

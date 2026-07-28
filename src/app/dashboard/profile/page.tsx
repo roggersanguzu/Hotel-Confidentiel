@@ -1,9 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { ProfileClient } from "./profile-client";
 import "./profile.css";
+
+export const metadata: Metadata = { title: "Profile & Security" };
 
 export default async function ProfilePage() {
   const session = await getSession();

@@ -1,9 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, Bot, Cloud, Database, KeyRound, Languages, LockKeyhole, Settings2, ShieldCheck, Users } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import "./system.css";
+
+export const metadata: Metadata = { title: "Platform Control" };
 
 export default async function SystemPage() {
   const session = await getSession();

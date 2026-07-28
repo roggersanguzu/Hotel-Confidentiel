@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { UserManager } from "./user-manager";
 import "../dashboard.css";
 import "./users.css";
+
+export const metadata: Metadata = { title: "Accounts & Access" };
 
 export default async function UsersPage() {
   const session = await getSession();

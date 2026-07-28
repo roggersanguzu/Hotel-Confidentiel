@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import {
   BarChart3, BedDouble, CalendarCheck, ChevronRight, ClipboardCheck, ConciergeBell,
@@ -10,6 +11,8 @@ import { getSession } from "@/lib/auth";
 import { getDashboardData } from "@/lib/dashboard-data";
 import "./dashboard.css";
 import "./world-class.css";
+
+export const metadata: Metadata = { title: "Command Centre" };
 
 const adminModules = [
   [BedDouble, "Room inventory", "Units, status, media & spatial tours", "/dashboard/rooms"],
@@ -52,7 +55,7 @@ export default async function DashboardPage() {
   return <main className="dashboard world-dashboard">
     <aside className="dash-side">
       <Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={155} height={90} style={{ width: 155, height: "auto" }} />
-      <div className="side-role"><span>{user.name.slice(0, 2).toUpperCase()}</span><div><strong>{user.name}</strong><small>{user.role}</small></div></div>
+      <div className="side-role"><span title={`${user.name}, ${user.role}`}>{user.name.slice(0, 2).toUpperCase()}</span><div><strong>{user.name}</strong><small>{user.role}</small></div></div>
       <nav>
         <Link className="active" href="/dashboard"><BedDouble /> Command centre</Link>
         {admin && <Link href="/dashboard/analytics"><BarChart3 /> Executive analytics</Link>}
@@ -69,7 +72,7 @@ export default async function DashboardPage() {
       <form action="/api/auth/logout" method="post"><button><LogOut /> Sign out</button></form>
     </aside>
     <section className="dash-main">
-      <header className="executive-head"><div><small>{superadmin ? "EXECUTIVE CONTROL CENTRE" : admin ? "HOTEL OPERATIONS" : "MY CONFIDENTIEL"}</small><h1>{admin ? "Good day, " : "Welcome back, "}{user.name.split(" ")[0]}.</h1><p>{admin ? "A live view of guests, service and performance across the hotel." : "Your stays, preferences and hotel services in one beautiful place."}</p></div><div className="head-actions"><Link href={admin ? "/dashboard/analytics" : "/#stay"}>{admin ? "View analytics" : "Book a stay"} <ChevronRight /></Link><span>{user.name.slice(0, 2).toUpperCase()}</span></div></header>
+      <header className="executive-head"><div><small>{superadmin ? "EXECUTIVE CONTROL CENTRE" : admin ? "HOTEL OPERATIONS" : "MY CONFIDENTIEL"}</small><h1>{admin ? "Good day, " : "Welcome back, "}{user.name.split(" ")[0]}.</h1><p>{admin ? "A live view of guests, service and performance across the hotel." : "Your stays, preferences and hotel services in one beautiful place."}</p></div><div className="head-actions"><Link href={admin ? "/dashboard/analytics" : "/#stay"}>{admin ? "View analytics" : "Book a stay"} <ChevronRight /></Link><span className="identity-avatar" title={`${user.name}, ${user.role}`} aria-label={`Signed in as ${user.name}, ${user.role}`}>{user.name.slice(0, 2).toUpperCase()}</span></div></header>
 
       <div className="executive-kpis">
         <article><span>01</span><small>{admin ? "Reservations" : "My stays"}</small><strong>{data.reservations}</strong><p>{data.arrivals} arriving today</p></article>

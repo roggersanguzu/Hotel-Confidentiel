@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, CalendarCheck, ClipboardCheck, ConciergeBell, CreditCard, MessageSquareText, Sparkles, Truck, Users, Utensils, Wrench } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
@@ -26,6 +27,12 @@ const modules = {
   feedback: { title: "Guest feedback", description: "Mid-stay feedback, satisfaction and service recovery.", icon: MessageSquareText },
   shuttle: { title: "Airport shuttle", description: "Transfer requests, driver assignments and trip status.", icon: Truck },
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ module: string }> }): Promise<Metadata> {
+  const { module } = await params;
+  const meta = modules[module as keyof typeof modules];
+  return { title: meta?.title || "Hotel Operations" };
+}
 
 export default async function OperationsPage({ params }: { params: Promise<{ module: string }> }) {
   const session = await getSession();

@@ -3,7 +3,11 @@ import { BackLink } from "@/components/BackLink";
 import { EventRequestForm } from "./request-form";
 import "./request.css";
 
-export const metadata: Metadata = { title: "Plan an Event | Hotel Le' Confidentiel", description: "Request a tailored conference, wedding or private dining proposal in Arua." };
+export const metadata: Metadata = {
+  title: "Plan an Event", description: "Request a tailored conference, wedding or private dining proposal in Arua.",
+  alternates: { canonical: "/events/request" },
+  openGraph: { title: "Plan an Event at Hotel Le' Confidentiel", description: "Conferences, weddings and private dining shaped around your occasion in Arua.", url: "/events/request", images: ["/images/experiences/wedding.jpg"] },
+};
 
 export default async function EventRequestPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams;
