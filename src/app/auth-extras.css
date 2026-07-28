@@ -1,0 +1,13 @@
+.form-back{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:25px;color:#6e7773}
+.form-back svg{width:15px}
+.optional{font-size:8px;color:#8b918e}
+.password-hint{font-family:var(--font-body)!important;font-size:9px!important;color:#7e8783!important;margin:-10px 0 18px}
+.register-form{margin-top:40px}
+.register-form form{margin-top:20px}
+.dash-side>img{height:auto}
+.dash-action{border:1px solid #ffffff80;color:#fff;padding:12px 18px;font-size:9px;text-transform:uppercase;letter-spacing:.14em;display:inline-flex;align-items:center;gap:6px;transition:.25s}
+.dash-action:hover{background:#fff;color:#143d34}
+.dash-cards>a{transition:transform .3s,box-shadow .3s}
+.dash-cards>a:hover{transform:translateY(-6px);box-shadow:0 18px 45px #163a2e17}
+.dash-cards>a article{height:100%}
+.users-page header img{height:auto!important}

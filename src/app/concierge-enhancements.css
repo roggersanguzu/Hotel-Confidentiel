@@ -1,0 +1,15 @@
+.ai-launcher{background:linear-gradient(145deg,#164d40,#082a23);border:2px solid #e2c27f;overflow:visible;transition:transform .3s,box-shadow .3s}
+.ai-launcher:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 35px #001c1566}
+.ai-launcher .ai-status{position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#4fe49c;border:2px solid #0a3028}
+.ai-launcher .ai-spark{position:absolute;width:12px;top:7px;left:7px;color:#f2d698}
+.concierge-panel{border-radius:18px;overflow:hidden;border:1px solid #caaa6c66}
+.concierge-panel>header{background:linear-gradient(120deg,#082a23,#154c3f);padding:17px 18px}
+.concierge-avatar{position:relative;width:43px;height:43px;border-radius:50%;display:grid!important;place-items:center;background:#e5c37e;color:#0a3028!important}
+.concierge-avatar svg:last-child{width:22px}.concierge-avatar svg:first-child{position:absolute;width:11px;right:1px;top:1px}
+.concierge-panel>header small{display:flex!important;align-items:center;gap:5px}.concierge-panel>header small i{width:6px;height:6px;background:#4fe49c;border-radius:50%}
+.concierge-messages{background:linear-gradient(#f7f3ea,#fbfaf7)}.concierge-messages p{border-radius:14px}
+.concierge-messages .assistant{border-radius:5px 14px 14px 14px;box-shadow:0 5px 18px #153d3210}.concierge-messages .user{border-radius:14px 5px 14px 14px}
+.concierge-suggestions{padding:0 14px 9px;display:flex;gap:6px;overflow:auto;background:var(--surface)}
+.concierge-suggestions button{white-space:nowrap;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:7px 10px;font-size:8px;transition:.2s}
+.concierge-suggestions button:hover{border-color:var(--gold);color:#9b773e}.concierge-panel>form{margin:0 12px 9px;padding:6px 6px 6px 10px;border:1px solid var(--line);border-radius:25px}
+.concierge-panel>form button{transition:.25s;opacity:.45}.concierge-panel>form button.ready{opacity:1;transform:rotate(-4deg);box-shadow:0 5px 15px #a7834955}.concierge-panel>form button:disabled{cursor:not-allowed}

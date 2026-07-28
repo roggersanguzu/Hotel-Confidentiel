@@ -1,0 +1,30 @@
+.app-theme-control{position:fixed;z-index:120;right:22px;top:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);height:38px;padding:0 13px;border-radius:20px;display:flex;align-items:center;gap:7px;box-shadow:0 8px 28px #001a1520;font-size:8px;text-transform:uppercase;letter-spacing:.08em;transition:.25s}
+.app-theme-control:hover{transform:translateY(-2px);border-color:var(--gold)}.app-theme-control svg{width:15px}
+:root[data-theme="dark"] .dashboard,:root[data-theme="dark"] .world-dashboard,:root[data-theme="dark"] .users-page,:root[data-theme="dark"] .operations-page,:root[data-theme="dark"] .guest-feature,:root[data-theme="dark"] .profile-page,:root[data-theme="dark"] .system-page{background:#061d18;color:#e9f1ee}
+:root[data-theme="dark"] .dash-main header p,:root[data-theme="dark"] .guest-feature header p,:root[data-theme="dark"] .profile-page header p,:root[data-theme="dark"] .system-page header p,:root[data-theme="dark"] .operations-page header p{color:#9bada6}
+:root[data-theme="dark"] .executive-kpis,:root[data-theme="dark"] .account-heading>div:last-child span{background:#173a32}
+:root[data-theme="dark"] .executive-kpis article,:root[data-theme="dark"] .performance-panel,:root[data-theme="dark"] .attention-panel,:root[data-theme="dark"] .module-section,:root[data-theme="dark"] .module-grid>a,:root[data-theme="dark"] .operation-stats article,:root[data-theme="dark"] .records,:root[data-theme="dark"] .profile-grid>form,:root[data-theme="dark"] .preference-form,:root[data-theme="dark"] .services-layout>form,:root[data-theme="dark"] .request-history,:root[data-theme="dark"] .service-health,:root[data-theme="dark"] .control-grid>a,:root[data-theme="dark"] .control-grid>article,:root[data-theme="dark"] .account-table{background:#0d3028;color:#e9f1ee}
+:root[data-theme="dark"] .module-grid>a,:root[data-theme="dark"] .profile-grid input,:root[data-theme="dark"] .preference-form input,:root[data-theme="dark"] .preference-form select,:root[data-theme="dark"] .services-layout input,:root[data-theme="dark"] .services-layout select,:root[data-theme="dark"] .services-layout textarea{border-color:#31534a;background:#08251f;color:#e9f1ee}
+:root[data-theme="dark"] .record-head,:root[data-theme="dark"] .table-head{background:#163a32;color:#c3d0cb}
+:root[data-theme="dark"] .record-row,:root[data-theme="dark"] .table-row,:root[data-theme="dark"] .pulse-row,:root[data-theme="dark"] .request-history article{border-color:#284a42}
+:root[data-theme="dark"] .bar-chart span{background:linear-gradient(#e0bc76,#9d7637)}
+:root[data-theme="dark"] .login-page{background:#061d18;color:#e9f1ee}
+:root[data-theme="dark"] .login-form>p,:root[data-theme="dark"] .login-help,:root[data-theme="dark"] .form-back{color:#9fb0aa!important}
+:root[data-theme="dark"] .login-form label>div{background:#0d3028;border-color:#31534a}
+:root[data-theme="dark"] .login-form input{color:#e9f1ee}
+:root[data-theme="dark"] .portal-concierge{background:#0d3028}
+:root[data-theme="dark"] .portal-messages{background:#08251f}
+:root[data-theme="dark"] .portal-messages .assistant{background:#123a31;border-color:#31534a}
+:root[data-theme="dark"] .concierge-messages{background:linear-gradient(#08251f,#061d18)}
+:root[data-theme="dark"] .analytics-page{background:#041813}
+:root[data-theme="dark"] .drawer-head img{filter:brightness(0) invert(1)}
+:root[data-theme="dark"] .booking-field strong,:root[data-theme="dark"] .booking-modal h2,:root[data-theme="dark"] .experience-card h3,:root[data-theme="dark"] .smart-grid h3,:root[data-theme="dark"] .intro-copy h2{color:#edf5f1}
+:root[data-theme="dark"] .booking-field span,:root[data-theme="dark"] .booking-modal label,:root[data-theme="dark"] .experience-card p,:root[data-theme="dark"] .smart-grid p,:root[data-theme="dark"] .intro-copy>p:not(.eyebrow){color:#b8c6c0}
+:root[data-theme="dark"] .language-menu,:root[data-theme="dark"] .access-panel,:root[data-theme="dark"] .booking-modal{box-shadow:0 24px 65px #0009}
+:root[data-theme="dark"] .catalogue-copy,:root[data-theme="dark"] .spatial-info{color:#edf5f1}
+:root[data-theme="dark"] .catalogue-actions button{background:#0b2b24;color:#edf5f1;border-color:#426158}
+:root[data-theme="dark"] .inventory-note{background:#0d3028;color:#edf5f1}
+:root[data-theme="dark"] .service-grid article{border-color:#31534a}
+:root[data-theme="dark"] .profile-grid input:disabled{color:#91a49d;opacity:1}
+:root:not([data-theme="dark"]) .dash-side,:root:not([data-theme="dark"]) .analytics-page{color:#fff}
+@media(max-width:700px){.app-theme-control{top:auto;bottom:18px;left:18px;right:auto}.app-theme-control span{display:none}}

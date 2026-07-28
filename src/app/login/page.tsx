@@ -1,0 +1,47 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { FormEvent, useState } from "react";
+import "./login.css";
+
+export default function LoginPage() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true); setError("");
+    const data = new FormData(event.currentTarget);
+    const response = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: data.get("email"), password: data.get("password") }) });
+    const result = await response.json();
+    if (!response.ok) { setError(result.error); setLoading(false); return; }
+    window.location.href = "/dashboard";
+  }
+
+  return <main className="login-page">
+    <section className="login-visual">
+      <Image src="/images/experiences/pool.jpg" alt="Hotel Le' Confidentiel pool terrace" fill priority sizes="55vw" />
+      <div className="login-shade" />
+      <Link href="/"><ArrowLeft /> Return to hotel</Link>
+      <div><p>YOUR STAY, BEAUTIFULLY CONNECTED</p><h1>Welcome back<br /><em>to your sanctuary.</em></h1><span>Manage reservations, preferences, dining and every detail of your stay.</span></div>
+    </section>
+    <section className="login-form-wrap">
+      <Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={170} height={95} loading="eager" fetchPriority="high" style={{ width: 170, height: "auto" }} />
+      <div className="login-form">
+        <Link className="form-back" href="/"><ArrowLeft /> Back to website</Link>
+        <small>GUEST & TEAM PORTAL</small><h2>Sign in</h2><p>Use your registered email to continue.</p>
+        <form onSubmit={submit}>
+          <label>Email address<div><Mail /><input name="email" type="email" autoComplete="email" required placeholder="name@example.com" /></div></label>
+          <label>Password<div><LockKeyhole /><input name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff /> : <Eye />}</button></div></label>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <button className="login-submit" disabled={loading}>{loading ? "Signing in…" : "Enter your portal"} <ArrowRight /></button>
+        </form>
+        <p className="login-help">New to Hotel Le&apos; Confidentiel? <Link href="/register">Create a guest account</Link></p>
+        <p className="login-help">Need assistance? <a href="mailto:reservations@hotelleconfidentiel.com">Contact reservations</a></p>
+      </div>
+    </section>
+  </main>;
+}

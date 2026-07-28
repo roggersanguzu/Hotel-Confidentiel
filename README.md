@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hotel Le' Confidentiel
 
-## Getting Started
+A next-generation digital hospitality experience for Hotel Le' Confidentiel in Arua, Uganda.
 
-First, run the development server:
+## Local setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Services
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy the required values into `.env.local`:
 
-## Learn More
+- `MONGODB_URI` for application and operational data
+- Cloudinary cloud name, API key and API secret for images, video and documents
+- `AUTH_SECRET` for session signing
 
-To learn more about Next.js, take a look at the following resources:
+The checked-in `.env.example` documents every required variable without exposing secrets.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After configuring MongoDB, create or update the initial super administrator:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run seed:superadmin
+```
 
-## Deploy on Vercel
+The seed is idempotent and hashes the password with bcrypt before it is stored.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Content provenance
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The original Hotel Le' Confidentiel logo, hotel photography, public hotel information and published room rates were collected from the hotel's existing public website on 28 July 2026. Local media under `public/images` is ready to be migrated to Cloudinary; MongoDB models store Cloudinary URLs and public IDs instead of media binaries.
+
+Published rates should be treated as indicative until the hotel connects a live inventory and pricing source.

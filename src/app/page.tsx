@@ -1,65 +1,390 @@
+"use client";
+
 import Image from "next/image";
+import {
+  ArrowRight,
+  Accessibility,
+  CalendarDays,
+  ChevronDown,
+  CirclePlay,
+  Clock3,
+  Dumbbell,
+  Heart,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Moon,
+  LogIn,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Sun,
+  Users,
+  UtensilsCrossed,
+  Waves,
+  X,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { LanguageSelector } from "@/components/LanguageSelector";
+import { FloatingAssistants } from "@/components/FloatingAssistants";
+
+const rooms = [
+  {
+    name: "Penthouse",
+    price: "UGX 7,500,000",
+    usd: "$2,000",
+    capacity: "1 to 3 guests",
+    image: "/images/rooms/penthouse.jpg",
+    tag: "The signature stay",
+  },
+  {
+    name: "Presidential Suite",
+    price: "UGX 1,000,000",
+    usd: "$300",
+    capacity: "1 to 2 guests",
+    image: "/images/rooms/presidential.jpg",
+    tag: "Grand & exclusive",
+  },
+  {
+    name: "Executive Suite",
+    price: "UGX 560,000",
+    usd: "$155",
+    capacity: "1 to 2 guests",
+    image: "/images/rooms/executive.jpg",
+    tag: "Refined comfort",
+  },
+  {
+    name: "Double Deluxe",
+    price: "UGX 410,000",
+    usd: "$122",
+    capacity: "1 to 2 guests",
+    image: "/images/rooms/double-deluxe.jpg",
+    tag: "Space to unwind",
+  },
+  {
+    name: "Deluxe Suite",
+    price: "UGX 310,000",
+    usd: "$92",
+    capacity: "1 to 2 guests",
+    image: "/images/rooms/deluxe.jpg",
+    tag: "Easy, elegant living",
+  },
+  {
+    name: "Suite Room",
+    price: "UGX 210,000",
+    usd: "$62",
+    capacity: "1 to 2 guests",
+    image: "/images/rooms/suite.jpg",
+    tag: "A restful essential",
+  },
+];
+
+const experiences = [
+  {
+    title: "24/7 Fine Dining",
+    copy: "A culinary journey through local flavour and international favourites.",
+    image: "/images/experiences/restaurant.jpg",
+    icon: UtensilsCrossed,
+  },
+  {
+    title: "Poolside Serenity",
+    copy: "A sparkling open-air retreat made for sunlit afternoons.",
+    image: "/images/experiences/pool.jpg",
+    icon: Waves,
+  },
+  {
+    title: "Meet & Celebrate",
+    copy: "Versatile, modern spaces for conferences, weddings and landmark moments.",
+    image: "/images/experiences/conference.jpg",
+    icon: Users,
+  },
+  {
+    title: "Health Club",
+    copy: "Train, recharge and restore with our gym, spa and sauna facilities.",
+    image: "/images/experiences/gym.jpg",
+    icon: Dumbbell,
+  },
+];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [themeReady, setThemeReady] = useState(false);
+  const [accessOpen, setAccessOpen] = useState(false);
+  const [largeText, setLargeText] = useState(false);
+  const [highContrast, setHighContrast] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<string | null>("stay");
+  function animatePreference(change: () => void) {
+    document.documentElement.classList.add("preference-changing");
+    window.setTimeout(() => {
+      change();
+      window.setTimeout(() => document.documentElement.classList.remove("preference-changing"), 280);
+    }, 90);
+  }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("hlc-theme");
+    const preferred = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    // Restore the shared application theme after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTheme(preferred);
+    document.documentElement.dataset.theme = preferred;
+    setThemeReady(true);
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    if (themeReady) localStorage.setItem("hlc-theme", theme);
+    root.classList.toggle("large-text", largeText);
+    root.classList.toggle("high-contrast", highContrast);
+  }, [theme, themeReady, largeText, highContrast]);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll(".section-heading,.center-heading,.intro-art,.intro-copy,.room-card,.experience-card,.events-card,.smart-grid article,.footer-top>div");
+    targets.forEach((target, index) => {
+      target.classList.add("scroll-reveal");
+      (target as HTMLElement).style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -45px" });
+    targets.forEach(target => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
+        <a href="#home" className="brand" aria-label="Hotel Le' Confidentiel home">
+          <Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={158} height={94} loading="eager" fetchPriority="high" />
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <div className="nav-item">
+            <a href="#stay">Stay <ChevronDown size={12} /></a>
+            <div className="mega-menu">
+              <div><small>Accommodation</small><h3>Your room, your retreat.</h3><p>Discover four distinctive categories, from refined executive comfort to our signature penthouse.</p></div>
+              <div className="mega-links"><a href="#stay">Penthouse <span>From $2,000</span></a><a href="#stay">Presidential Suite <span>From $300</span></a><a href="#stay">Executive Suite <span>From $155</span></a><a href="#stay">Double Deluxe <span>From $122</span></a></div>
+              <div className="mega-image"><Image src="/images/rooms/presidential.jpg" alt="" fill sizes="260px" /></div>
+            </div>
+          </div>
+          <div className="nav-item">
+            <a href="#experiences">Experience <ChevronDown size={12} /></a>
+            <div className="mega-menu compact-menu">
+              <div><small>At the hotel</small><h3>Every hour, considered.</h3><p>Dine, restore, swim or simply slow down.</p></div>
+              <div className="mega-links"><a href="#experiences">24/7 Restaurant</a><a href="#experiences">Swimming Pool</a><a href="#experiences">Health Club & Spa</a><a href="#experiences">Beauty Salon & Boutique</a></div>
+            </div>
+          </div>
+          <div className="nav-item">
+            <a href="#events">Gather <ChevronDown size={12} /></a>
+            <div className="mega-menu compact-menu">
+              <div><small>Meet & celebrate</small><h3>Moments made memorable.</h3><p>Flexible spaces and thoughtful planning in the heart of West Nile.</p></div>
+              <div className="mega-links"><a href="/events/request?type=conference">Conferences</a><a href="/events/request?type=wedding">Weddings</a><a href="/events/request?type=private-dining">Private Dining</a><a href="/events/request">Request a proposal</a></div>
+            </div>
+          </div>
+          <a href="#about">Our story</a>
+          <a href="#smart-stay">Smart stay</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div className="header-actions">
+          <LanguageSelector />
+          <button className="utility-button" onClick={() => animatePreference(() => setTheme(theme === "light" ? "dark" : "light"))} aria-label={`Use ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon /> : <Sun />}</button>
+          <button className="utility-button" onClick={() => setAccessOpen(!accessOpen)} aria-expanded={accessOpen} aria-label="Open accessibility preferences"><Accessibility /></button>
+          <a className="utility-button account-link" href="/login" aria-label="Guest sign in"><LogIn /></a>
+          <button className="button button-gold compact premium-book" onClick={() => setBookingOpen(true)}><span>Book your stay</span><ArrowRight /></button>
+          <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu /></button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      {accessOpen && <aside className="access-panel" aria-label="Accessibility preferences">
+        <div><strong>Inclusive viewing</strong><button onClick={() => setAccessOpen(false)} aria-label="Close accessibility preferences"><X /></button></div>
+        <p>Personalise this page for more comfortable reading.</p>
+        <button onClick={() => animatePreference(() => setLargeText(!largeText))} aria-pressed={largeText}>Larger text <span>{largeText ? "On" : "Off"}</span></button>
+        <button onClick={() => animatePreference(() => setHighContrast(!highContrast))} aria-pressed={highContrast}>High contrast <span>{highContrast ? "On" : "Off"}</span></button>
+        <button onClick={() => animatePreference(() => { setLargeText(false); setHighContrast(false); })}>Reset preferences</button>
+      </aside>}
+
+      <button className={`drawer-backdrop ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)} aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} />
+      <aside className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
+        <div className="drawer-head"><Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={132} height={73} style={{ width: 132, height: "auto" }} /><button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button></div>
+        <p className="drawer-kicker">EXPLORE LE&apos; CONFIDENTIEL</p>
+        <nav aria-label="Mobile navigation">
+          {[
+            { key: "stay", label: "Stay", links: [["Rooms & suites", "#stay"], ["Penthouse", "#stay"], ["Guest portal", "/login"], ["Create account", "/register"]] },
+            { key: "experience", label: "Experience", links: [["Fine dining", "#experiences"], ["Swimming pool", "#experiences"], ["Health club & spa", "#experiences"], ["Smart stay", "#smart-stay"]] },
+            { key: "gather", label: "Gather", links: [["Conferences", "/events/request?type=conference"], ["Weddings", "/events/request?type=wedding"], ["Private dining", "/events/request?type=private-dining"], ["Request a proposal", "/events/request"]] },
+          ].map(group => <div className={`drawer-group ${mobileGroup === group.key ? "expanded" : ""}`} key={group.key}>
+            <button onClick={() => setMobileGroup(mobileGroup === group.key ? null : group.key)} aria-expanded={mobileGroup === group.key}>{group.label}<ChevronDown /></button>
+            <div>{group.links.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowRight /></a>)}</div>
+          </div>)}
+          <a className="drawer-direct" href="#about" onClick={() => setMenuOpen(false)}>Our story <ArrowRight /></a>
+          <a className="drawer-direct" href="#contact" onClick={() => setMenuOpen(false)}>Contact & location <ArrowRight /></a>
+        </nav>
+        <div className="drawer-foot"><button className="button button-gold premium-book" onClick={() => { setMenuOpen(false); setBookingOpen(true); }}><span>Book your stay</span><ArrowRight /></button><span><Phone /> +256 708 808 182</span></div>
+      </aside>
+
+      <section className="hero" id="home">
+        <Image src="/images/experiences/pool.jpg" alt="Hotel Le' Confidentiel pool and terrace at dusk in Arua" fill priority className="hero-image" sizes="100vw" />
+        <div className="hero-shade" />
+        <div className="hero-content reveal">
+          <p className="eyebrow light"><span /> Welcome to Arua, Uganda</p>
+          <h1>Where every stay<br />feels <em>confidential.</em></h1>
+          <p className="hero-copy">An elevated retreat where warm Ugandan hospitality meets quiet luxury, ten minutes from the heart of Arua City.</p>
+          <div className="hero-buttons">
+            <button className="button button-gold premium-book hero-book" onClick={() => setBookingOpen(true)}><span>Reserve your escape</span><ArrowRight size={17} /></button>
+            <a className="watch-link" href="#about"><CirclePlay /> Discover our story</a>
+          </div>
         </div>
-      </main>
-    </div>
+        <div className="hero-meta">
+          <span><MapPin size={16} /> Pakwach Road, Arua</span>
+          <span><Clock3 size={16} /> Open 24 hours</span>
+          <span><Star size={16} fill="currentColor" /> Luxury, made personal</span>
+        </div>
+        <div className="scroll-cue"><span>Explore</span><i /></div>
+      </section>
+
+      <section className="booking-strip" aria-label="Check room availability">
+        <div className="booking-field"><span>Check in</span><strong>Choose date</strong><CalendarDays /></div>
+        <div className="booking-field"><span>Check out</span><strong>Choose date</strong><CalendarDays /></div>
+        <div className="booking-field"><span>Guests</span><strong>2 guests, 1 room</strong><Users /></div>
+        <button className="availability" onClick={() => setBookingOpen(true)}>Check availability <ArrowRight /></button>
+      </section>
+
+      <section className="intro section" id="about">
+        <div className="intro-art">
+          <div className="image-frame">
+            <Image src="/images/about.jpg" alt="Hotel Le' Confidentiel luxury interior" fill sizes="(max-width: 900px) 90vw, 42vw" />
+          </div>
+          <div className="award-card"><strong>84+</strong><span>rooms & a<br />signature penthouse</span></div>
+          <span className="vertical-word">SINCE 2023 • ARUA</span>
+        </div>
+        <div className="intro-copy">
+          <p className="eyebrow"><span /> A private world of comfort</p>
+          <h2>Luxury that feels<br /><em>like it knows you.</em></h2>
+          <p>Hotel Le&apos; Confidentiel is a refined sanctuary in Eruba, along Pakwach Road. Close to Arua City and the Democratic Republic of Congo border, it brings together spacious accommodation, attentive service and every modern comfort.</p>
+          <p>From continental breakfast and high-speed Wi-Fi to a fully equipped health club, each detail is designed to make your stay effortless.</p>
+          <div className="signature">Le&apos; Confidentiel <span>Your secret sanctuary</span></div>
+          <a className="text-link" href="#stay">Explore the hotel <ArrowRight /></a>
+        </div>
+      </section>
+
+      <section className="rooms section" id="stay">
+        <div className="section-heading">
+          <div><p className="eyebrow light"><span /> Suites & rooms</p><h2>Rest, beautifully.</h2></div>
+          <p>Spaces with an unmistakable sense of calm, designed for slow mornings, focused work and deep rest.</p>
+        </div>
+        <div className="room-grid">
+          {rooms.map((room, index) => (
+            <article className="room-card" key={room.name}>
+              <Image src={room.image} alt={room.name} fill sizes="(max-width: 800px) 90vw, 25vw" />
+              <div className="room-overlay" />
+              <span className="room-number">0{index + 1}</span>
+              <div className="room-info">
+                <small>{room.tag}</small>
+                <h3>{room.name}</h3>
+                <p><Users size={15} /> {room.capacity}</p>
+                <div><strong>{room.price}</strong><span> / {room.usd} per night</span></div>
+              </div>
+              <button aria-label={`View ${room.name}`} onClick={() => setBookingOpen(true)}><ArrowRight /></button>
+            </article>
+          ))}
+        </div>
+        <div className="room-catalogue-link"><a className="button button-gold premium-book" href="/rooms"><span>Explore all rooms</span><ArrowRight /></a></div>
+        <p className="rate-note">Published rates are shown as listed by the hotel and may change. Confirm your travel dates for live availability.</p>
+      </section>
+
+      <section className="experiences section" id="experiences">
+        <div className="center-heading">
+          <p className="eyebrow"><span /> More than a stay <span /></p>
+          <h2>Make yourself at home.<br /><em>Then go beyond.</em></h2>
+        </div>
+        <div className="experience-grid">
+          {experiences.map(({ title, copy, image, icon: Icon }) => (
+            <article className="experience-card" key={title}>
+              <div className="experience-image"><Image src={image} alt={title} fill sizes="(max-width: 700px) 90vw, 25vw" /></div>
+              <span className="icon-box"><Icon /></span>
+              <h3>{title}</h3><p>{copy}</p>
+              <a href="#contact">Discover more <ArrowRight /></a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="events" id="events">
+        <Image src="/images/experiences/wedding.jpg" alt="A wedding celebration at Hotel Le' Confidentiel" fill sizes="100vw" loading="eager" />
+        <div className="events-overlay" />
+        <div className="events-card">
+          <p className="eyebrow light"><span /> Unforgettable occasions</p>
+          <h2>Your moment.<br /><em>Our masterpiece.</em></h2>
+          <p>From elegant conferences to celebrations under the Arua sky, our team shapes every detail around your vision.</p>
+          <div className="event-actions"><a href="/events/request?type=conference" className="button button-outline">Conference request <ArrowRight /></a><a href="/events/request?type=wedding" className="button button-outline">Wedding request <ArrowRight /></a><a href="/events/request?type=private-dining" className="button button-outline">Private dining <ArrowRight /></a></div>
+        </div>
+      </section>
+
+      <section className="smart-stay section" id="smart-stay">
+        <div>
+          <p className="eyebrow"><span /> A smarter way to stay</p>
+          <h2>Hospitality,<br /><em>one step ahead.</em></h2>
+          <p>Our next generation guest experience puts your stay in your hands, from preferences and contactless arrival to instant concierge support.</p>
+        </div>
+        <div className="smart-grid">
+          {[
+            [Sparkles, "AI Concierge", "Personal support, whenever you need it."],
+            [ShieldCheck, "Digital Check-in", "Arrive prepared and settle in sooner."],
+            [MessageCircle, "WhatsApp Service", "Hotel assistance in a conversation you know."],
+            [Heart, "Stay Preferences", "A room prepared around what matters to you."],
+          ].map(([Icon, title, copy]) => {
+            const ItemIcon = Icon as typeof Sparkles;
+            return <article key={title as string}><ItemIcon /><h3>{title as string}</h3><p>{copy as string}</p></article>;
+          })}
+        </div>
+      </section>
+
+      <footer id="contact">
+        <div className="footer-top">
+          <div className="footer-brand"><Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={190} height={112} /><p>Find your bliss. Serenity, peace and warm Ugandan hospitality await.</p></div>
+          <div><h4>Explore</h4><a href="#stay">Accommodation</a><a href="#experiences">Restaurant</a><a href="#experiences">Swimming pool</a><a href="#events">Conferences & weddings</a></div>
+          <div><h4>Visit</h4><p>Pakwach Road, Eruba<br />P.O. Box 340020<br />Arua, Uganda</p><a href="https://maps.app.goo.gl/SBrEKHJ4stb99Mp19" target="_blank">Get directions ↗</a></div>
+          <div><h4>Talk to us</h4><a href="tel:+256708808182"><Phone size={14} /> +256 708 808 182</a><a href="tel:+256761688181"><Phone size={14} /> +256 761 688 181</a><a href="mailto:reservations@hotelleconfidentiel.com">reservations@hotelleconfidentiel.com</a></div>
+        </div>
+        <div className="footer-bottom"><span>© 2026 Hotel Le&apos; Confidentiel. All rights reserved.</span><span>Privacy · Terms · Guest policies</span></div>
+      </footer>
+
+      <FloatingAssistants />
+
+      {bookingOpen && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Book your stay">
+          <div className="booking-modal">
+            <button className="modal-close" onClick={() => setBookingOpen(false)} aria-label="Close booking form"><X /></button>
+            <p className="eyebrow"><span /> Your stay begins here</p>
+            <h2>Reserve your room</h2>
+            <p>Tell us your dates and our reservations team will confirm availability and the latest rate.</p>
+            <form onSubmit={(event) => event.preventDefault()}>
+              <label>Check in<input type="date" required /></label>
+              <label>Check out<input type="date" required /></label>
+              <label>Guests<select><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4+ guests</option></select></label>
+              <label>Room<select>{rooms.map((room) => <option key={room.name}>{room.name}</option>)}</select></label>
+              <label className="full">Email address<input type="email" placeholder="you@example.com" required /></label>
+              <a className="button button-gold full submit-link" href="mailto:reservations@hotelleconfidentiel.com?subject=Room reservation request">Continue with reservations <ArrowRight /></a>
+            </form>
+          </div>
+        </div>
+      )}
+    </main>
   );
 }
