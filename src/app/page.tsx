@@ -202,9 +202,9 @@ export default function Home() {
           <a href="#contact">Contact</a>
         </nav>
         <div className="header-actions">
+          <button className="utility-button theme-toggle" onClick={() => animatePreference(() => setTheme(theme === "light" ? "dark" : "light"))} aria-label={`Use ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon /> : <Sun />}</button>
           <LanguageSelector />
-          <button className="utility-button" onClick={() => animatePreference(() => setTheme(theme === "light" ? "dark" : "light"))} aria-label={`Use ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon /> : <Sun />}</button>
-          <button className="utility-button" onClick={() => setAccessOpen(!accessOpen)} aria-expanded={accessOpen} aria-label="Open accessibility preferences"><Accessibility /></button>
+          <button className="utility-button accessibility-toggle" onClick={() => setAccessOpen(!accessOpen)} aria-expanded={accessOpen} aria-label="Open accessibility preferences"><Accessibility /></button>
           <a className="utility-button account-link" href="/login" aria-label="Guest sign in"><LogIn /></a>
           <button className="button button-gold compact premium-book" onClick={() => setBookingOpen(true)}><span>Book your stay</span><ArrowRight /></button>
           <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu /></button>
@@ -224,8 +224,9 @@ export default function Home() {
         <div className="drawer-head"><Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={132} height={73} style={{ width: 132, height: "auto" }} /><button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button></div>
         <p className="drawer-kicker">EXPLORE LE&apos; CONFIDENTIEL</p>
         <nav aria-label="Mobile navigation">
+          <a className="drawer-direct drawer-home" href="#home" onClick={() => setMenuOpen(false)}>Home <ArrowRight /></a>
           {[
-            { key: "stay", label: "Stay", links: [["Rooms & suites", "#stay"], ["Penthouse", "#stay"], ["Guest portal", "/login"], ["Create account", "/register"]] },
+            { key: "stay", label: "Stay", links: [["All rooms & suites", "/rooms"], ["Book a room", "/book"], ["Penthouse", "/rooms"], ["Create account", "/register"]] },
             { key: "experience", label: "Experience", links: [["Fine dining", "#experiences"], ["Swimming pool", "#experiences"], ["Health club & spa", "#experiences"], ["Smart stay", "#smart-stay"]] },
             { key: "gather", label: "Gather", links: [["Conferences", "/events/request?type=conference"], ["Weddings", "/events/request?type=wedding"], ["Private dining", "/events/request?type=private-dining"], ["Request a proposal", "/events/request"]] },
           ].map(group => <div className={`drawer-group ${mobileGroup === group.key ? "expanded" : ""}`} key={group.key}>
@@ -234,6 +235,7 @@ export default function Home() {
           </div>)}
           <a className="drawer-direct" href="#about" onClick={() => setMenuOpen(false)}>Our story <ArrowRight /></a>
           <a className="drawer-direct" href="#contact" onClick={() => setMenuOpen(false)}>Contact & location <ArrowRight /></a>
+          <a className="drawer-direct drawer-login" href="/login" onClick={() => setMenuOpen(false)}><span><LogIn /> Sign in</span><ArrowRight /></a>
         </nav>
         <div className="drawer-foot"><button className="button button-gold premium-book" onClick={() => { setMenuOpen(false); setBookingOpen(true); }}><span>Book your stay</span><ArrowRight /></button><span><Phone /> +256 708 808 182</span></div>
       </aside>
