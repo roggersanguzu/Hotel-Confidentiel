@@ -16,9 +16,9 @@ export default async function EventRequestPage({ searchParams }: { searchParams:
   const { type } = await searchParams;
   const initialType = ["conference", "wedding", "private-dining"].includes(type || "") ? type! : "conference";
   const occasions = [
-    { type: "conference", eyebrow: "Meet with purpose", title: "Conferences", image: "/images/experiences/conference.jpg", copy: "Sophisticated, functional spaces for meetings, seminars and conferences, supported by versatile layouts and modern audiovisual facilities.", icon: LayoutTemplate },
-    { type: "wedding", eyebrow: "Celebrate beautifully", title: "Weddings", image: "/images/experiences/wedding.jpg", copy: "A memorable setting in the heart of West Nile, with attentive planning that gives every defining detail the care it deserves.", icon: Headphones },
-    { type: "private-dining", eyebrow: "Gather around the table", title: "Private dining", image: "/images/experiences/restaurant-2.jpg", copy: "Elegant surroundings, carefully prepared menus and personal service for intimate dinners and meaningful celebrations.", icon: UtensilsCrossed },
+    { type: "conference", eyebrow: "Meet with purpose", title: "Conferences", images: ["/images/events/conference-01.jpg", "/images/events/conference-02.jpg", "/images/events/conference-03.jpg"], copy: "Sophisticated, functional spaces for meetings, seminars and conferences, supported by versatile layouts and modern audiovisual facilities.", icon: LayoutTemplate },
+    { type: "wedding", eyebrow: "Celebrate beautifully", title: "Weddings", images: ["/images/events/wedding-01.jpg", "/images/events/wedding-02.jpg", "/images/events/wedding-03.jpg"], copy: "A memorable setting in the heart of West Nile, with attentive planning that gives every defining detail the care it deserves.", icon: Headphones },
+    { type: "private-dining", eyebrow: "Gather around the table", title: "Private dining", images: ["/images/events/dining-01.jpg", "/images/events/dining-02.jpg", "/images/events/dining-03.jpg"], copy: "Elegant surroundings, carefully prepared menus and personal service for intimate dinners and meaningful celebrations.", icon: UtensilsCrossed },
   ];
   return <main className="event-request-page">
     <header className="event-hero">
@@ -36,8 +36,8 @@ export default async function EventRequestPage({ searchParams }: { searchParams:
 
     <section className="occasion-section">
       <div className="occasion-heading"><small>SPACES WITH PURPOSE</small><h2>Choose the shape of<br /><em>your gathering.</em></h2><p>From focused business sessions to intimate tables and landmark celebrations, every occasion receives personal attention.</p></div>
-      <div className="occasion-grid">{occasions.map(({ type: eventType, eyebrow, title, image, copy, icon: Icon }) => <article key={eventType}>
-        <div className="occasion-image"><Image src={image} alt={`${title} at Hotel Le' Confidentiel`} fill sizes="(max-width: 800px) 100vw, 33vw" /><span><Icon /></span></div>
+      <div className="occasion-grid">{occasions.map(({ type: eventType, eyebrow, title, images, copy, icon: Icon }) => <article key={eventType}>
+        <div className="occasion-gallery">{images.map((image, index) => <div key={image}><Image src={image} alt={`${title} at Hotel Le' Confidentiel, view ${index + 1}`} fill sizes={index === 0 ? "(max-width: 800px) 100vw, 33vw" : "(max-width: 800px) 50vw, 17vw"} /></div>)}<span><Icon /></span></div>
         <div><small>{eyebrow}</small><h3>{title}</h3><p>{copy}</p><Link href={`/events/request?type=${eventType}#proposal`}>Request this experience <ArrowRight /></Link></div>
       </article>)}</div>
     </section>

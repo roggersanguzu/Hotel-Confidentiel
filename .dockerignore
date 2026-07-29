@@ -1,0 +1,14 @@
+.git
+.github
+.next
+.next-dev
+.next-dev-stale-*
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+coverage
+*.md
+Dockerfile*
+docker-compose*.yml
