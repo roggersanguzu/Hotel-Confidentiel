@@ -24,5 +24,5 @@ export function AppThemeControl() {
     }, 90);
   }
   if (!pathname.startsWith("/dashboard")) return null;
-  return <button className="app-theme-control" onClick={toggle} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon /> : <Sun />}<span>{theme === "light" ? "Dark" : "Light"} mode</span></button>;
+  return <button className="app-theme-control dashboard-theme-control" onClick={toggle} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} title={`${theme === "light" ? "Dark" : "Light"} mode`}>{theme === "light" ? <Moon /> : <Sun />}<span>{theme === "light" ? "Dark" : "Light"} mode</span></button>;
 }
