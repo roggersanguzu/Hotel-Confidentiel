@@ -5,6 +5,7 @@ import "./auth-extras.css";
 import "./concierge-enhancements.css";
 import "./dashboard-themes.css";
 import "./interaction-motion.css";
+import "./interaction-cursors.css";
 import { I18nProvider } from "@/components/I18nProvider";
 import { AppThemeControl } from "@/components/AppThemeControl";
 import { BackNavigationEnhancer } from "@/components/BackNavigationEnhancer";
