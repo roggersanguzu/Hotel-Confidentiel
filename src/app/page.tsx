@@ -201,7 +201,7 @@ export default function Home() {
             <a href="#experiences">Experience <ChevronDown size={12} /></a>
             <div className="mega-menu compact-menu">
               <div><small>At the hotel</small><h3>Every hour, considered.</h3><p>Dine, restore, swim or simply slow down.</p></div>
-              <div className="mega-links"><a href="#experiences">24/7 Restaurant</a><a href="#experiences">Swimming Pool</a><a href="#experiences">Health Club & Spa</a><a href="#experiences">Beauty Salon & Boutique</a></div>
+              <div className="mega-links"><a href="#experiences">24/7 Restaurant</a><a href="#experiences">Swimming Pool</a><a href="#experiences">Health Club & Spa</a><a href="/virtual-tour">Official 360° tour</a></div>
             </div>
           </div>
           <div className="nav-item">
@@ -213,7 +213,13 @@ export default function Home() {
           </div>
           <a href="#about">Our story</a>
           <a href="#smart-stay">Smart stay</a>
-          <a href="#contact">Contact</a>
+          <div className="nav-item">
+            <a href="/location">Visit <ChevronDown size={12} /></a>
+            <div className="mega-menu compact-menu">
+              <div><small>Find your way</small><h3>Arrive with confidence.</h3><p>See the verified hotel map or open live directions from Arua City and Arua Airport.</p></div>
+              <div className="mega-links"><a href="/location">Hotel map & location</a><a href="/location#routes">Route from Arua City</a><a href="/location#routes">Route from Arua Airport</a><a href="/virtual-tour">Explore the hotel in 360°</a></div>
+            </div>
+          </div>
         </nav>
         <div className="header-actions">
           <button className="utility-button theme-toggle" onClick={() => animatePreference(() => setTheme(theme === "light" ? "dark" : "light"))} aria-label={`Use ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon /> : <Sun />}</button>
@@ -243,6 +249,7 @@ export default function Home() {
             { key: "stay", label: "Stay", links: [["All rooms & suites", "/rooms"], ["Book a room", "/book"], ["Penthouse", "/rooms"], ["Create account", "/register"]] },
             { key: "experience", label: "Experience", links: [["Fine dining", "#experiences"], ["Swimming pool", "#experiences"], ["Health club & spa", "#experiences"], ["Smart stay", "#smart-stay"]] },
             { key: "gather", label: "Gather", links: [["Conferences", "/events/request?type=conference"], ["Weddings", "/events/request?type=wedding"], ["Private dining", "/events/request?type=private-dining"], ["Request a proposal", "/events/request"]] },
+            { key: "visit", label: "Visit", links: [["Hotel map & location", "/location"], ["Route from Arua City", "/location#routes"], ["Route from Arua Airport", "/location#routes"], ["Official 360° tour", "/virtual-tour"]] },
           ].map(group => <div className={`drawer-group ${mobileGroup === group.key ? "expanded" : ""}`} key={group.key}>
             <button onClick={() => setMobileGroup(mobileGroup === group.key ? null : group.key)} aria-expanded={mobileGroup === group.key}>{group.label}<ChevronDown /></button>
             <div>{group.links.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowRight /></a>)}</div>
@@ -376,7 +383,7 @@ export default function Home() {
         <div className="footer-top">
           <div className="footer-brand"><Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={190} height={112} /><p>Find your bliss. Serenity, peace and warm Ugandan hospitality await.</p></div>
           <div><h4>Explore</h4><a href="#stay">Accommodation</a><a href="#experiences">Restaurant</a><a href="#experiences">Swimming pool</a><a href="#events">Conferences & weddings</a></div>
-          <div><h4>Visit</h4><p>Pakwach Road, Eruba<br />P.O. Box 340020<br />Arua, Uganda</p><a href="https://maps.app.goo.gl/SBrEKHJ4stb99Mp19" target="_blank">Get directions ↗</a></div>
+          <div><h4>Visit</h4><p>Pakwach Road, Eruba<br />P.O. Box 340020<br />Arua, Uganda</p><a href="/location">Map & directions →</a><a href="/virtual-tour">Official 360° tour →</a></div>
           <div><h4>Talk to us</h4><a href="tel:+256708808182"><Phone size={14} /> +256 708 808 182</a><a href="tel:+256761688181"><Phone size={14} /> +256 761 688 181</a><a href="mailto:reservations@hotelleconfidentiel.com">reservations@hotelleconfidentiel.com</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Hotel Le&apos; Confidentiel. All rights reserved.</span><span>Privacy · Terms · Guest policies</span></div>
