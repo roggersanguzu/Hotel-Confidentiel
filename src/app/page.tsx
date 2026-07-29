@@ -123,7 +123,7 @@ export default function Home() {
   const [accessOpen, setAccessOpen] = useState(false);
   const [largeText, setLargeText] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
-  const [mobileGroup, setMobileGroup] = useState<string | null>("stay");
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [heroScene, setHeroScene] = useState(0);
   function animatePreference(change: () => void) {
     document.documentElement.classList.add("preference-changing");
@@ -190,6 +190,13 @@ export default function Home() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <div className="nav-item">
+            <a href="/location">Visit <ChevronDown size={12} /></a>
+            <div className="mega-menu compact-menu">
+              <div><small>Find your way</small><h3>Arrive with confidence.</h3><p>See the verified hotel map or open live directions from Arua City and Arua Airport.</p></div>
+              <div className="mega-links"><a href="/location">Hotel map & location</a><a href="/location#routes">Route from Arua City</a><a href="/location#routes">Route from Arua Airport</a><a href="/virtual-tour">Explore the hotel in 360°</a></div>
+            </div>
+          </div>
+          <div className="nav-item">
             <a href="#stay">Stay <ChevronDown size={12} /></a>
             <div className="mega-menu">
               <div><small>Accommodation</small><h3>Your room, your retreat.</h3><p>Discover four distinctive categories, from refined executive comfort to our signature penthouse.</p></div>
@@ -213,13 +220,6 @@ export default function Home() {
           </div>
           <a href="#about">Our story</a>
           <a href="#smart-stay">Smart stay</a>
-          <div className="nav-item">
-            <a href="/location">Visit <ChevronDown size={12} /></a>
-            <div className="mega-menu compact-menu">
-              <div><small>Find your way</small><h3>Arrive with confidence.</h3><p>See the verified hotel map or open live directions from Arua City and Arua Airport.</p></div>
-              <div className="mega-links"><a href="/location">Hotel map & location</a><a href="/location#routes">Route from Arua City</a><a href="/location#routes">Route from Arua Airport</a><a href="/virtual-tour">Explore the hotel in 360°</a></div>
-            </div>
-          </div>
         </nav>
         <div className="header-actions">
           <button className="utility-button theme-toggle" onClick={() => animatePreference(() => setTheme(theme === "light" ? "dark" : "light"))} aria-label={`Use ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon /> : <Sun />}</button>
@@ -246,10 +246,10 @@ export default function Home() {
         <nav aria-label="Mobile navigation">
           <a className="drawer-direct drawer-home" href="#home" onClick={() => setMenuOpen(false)}>Home <ArrowRight /></a>
           {[
+            { key: "visit", label: "Visit", links: [["Hotel map & location", "/location"], ["Route from Arua City", "/location#routes"], ["Route from Arua Airport", "/location#routes"], ["Official 360° tour", "/virtual-tour"]] },
             { key: "stay", label: "Stay", links: [["All rooms & suites", "/rooms"], ["Book a room", "/book"], ["Penthouse", "/rooms"], ["Create account", "/register"]] },
             { key: "experience", label: "Experience", links: [["Fine dining", "#experiences"], ["Swimming pool", "#experiences"], ["Health club & spa", "#experiences"], ["Smart stay", "#smart-stay"]] },
             { key: "gather", label: "Gather", links: [["Conferences", "/events/request?type=conference"], ["Weddings", "/events/request?type=wedding"], ["Private dining", "/events/request?type=private-dining"], ["Request a proposal", "/events/request"]] },
-            { key: "visit", label: "Visit", links: [["Hotel map & location", "/location"], ["Route from Arua City", "/location#routes"], ["Route from Arua Airport", "/location#routes"], ["Official 360° tour", "/virtual-tour"]] },
           ].map(group => <div className={`drawer-group ${mobileGroup === group.key ? "expanded" : ""}`} key={group.key}>
             <button onClick={() => setMobileGroup(mobileGroup === group.key ? null : group.key)} aria-expanded={mobileGroup === group.key}>{group.label}<ChevronDown /></button>
             <div>{group.links.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowRight /></a>)}</div>
