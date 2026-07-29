@@ -2,6 +2,7 @@
 
 import { Bot, LoaderCircle, SendHorizontal, Sparkles, X } from "lucide-react";
 import { FormEvent, useState } from "react";
+import { BackgroundAmbience } from "./BackgroundAmbience";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -29,6 +30,7 @@ export function FloatingAssistants() {
   }
 
   return <>
+    <BackgroundAmbience />
     {open && <section className="concierge-panel" aria-label="AI guest concierge">
       <header><span><span className="concierge-avatar"><Sparkles /><Bot /></span><span><strong>Amara, your digital host</strong><small><i /> Online · here whenever you need me</small></span></span><button onClick={() => setOpen(false)} aria-label="Close concierge"><X /></button></header>
       <div className="concierge-messages" aria-live="polite">{messages.map((message, index) => <p key={index} className={message.role}>{message.content}</p>)}{loading && <p className="assistant typing"><LoaderCircle /> Thinking…</p>}</div>

@@ -107,6 +107,13 @@ const experiences = [
   },
 ];
 
+const heroScenes = [
+  { src: "/images/experiences/pool.jpg", position: "center 55%" },
+  { src: "/images/experiences/restaurant-2.jpg", position: "center 52%" },
+  { src: "/images/events/conference-01.jpg", position: "center 50%" },
+  { src: "/images/events/wedding-01.jpg", position: "center 42%" },
+];
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -117,6 +124,7 @@ export default function Home() {
   const [largeText, setLargeText] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>("stay");
+  const [heroScene, setHeroScene] = useState(0);
   function animatePreference(change: () => void) {
     document.documentElement.classList.add("preference-changing");
     window.setTimeout(() => {
@@ -130,6 +138,12 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = window.setInterval(() => setHeroScene(scene => (scene + 1) % heroScenes.length), 6500);
+    return () => window.clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -241,7 +255,7 @@ export default function Home() {
       </aside>
 
       <section className="hero" id="home">
-        <Image src="/images/experiences/pool.jpg" alt="Hotel Le' Confidentiel pool and terrace at dusk in Arua" fill priority className="hero-image" sizes="100vw" />
+        <div className="hero-scenes" aria-hidden="true">{heroScenes.map((scene, index) => <Image key={scene.src} src={scene.src} alt="" fill priority={index === 0} className={`hero-image ${heroScene === index ? "active" : ""}`} sizes="100vw" style={{ objectPosition: scene.position }} />)}</div>
         <div className="hero-shade" />
         <div className="hero-content reveal">
           <p className="eyebrow light"><span /> Welcome to Arua, Uganda</p>
@@ -257,6 +271,7 @@ export default function Home() {
           <span><Clock3 size={16} /> Open 24 hours</span>
           <span><Star size={16} fill="currentColor" /> Luxury, made personal</span>
         </div>
+        <div className="hero-scene-nav" aria-label="Hero scenes">{heroScenes.map((scene, index) => <button key={scene.src} className={heroScene === index ? "active" : ""} onClick={() => setHeroScene(index)} aria-label={`Show hotel scene ${index + 1}`} aria-pressed={heroScene === index}><span /></button>)}</div>
         <div className="scroll-cue"><span>Explore</span><i /></div>
       </section>
 
