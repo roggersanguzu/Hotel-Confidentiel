@@ -83,7 +83,7 @@ export default async function DashboardPage() {
 
       <div className="dashboard-insight-grid">
         <section className="performance-panel">
-          <div className="panel-title"><div><small>PERFORMANCE</small><h2>{admin ? "Reservation momentum" : "Your journey"}</h2></div><Link href={admin ? "/dashboard/analytics" : "/dashboard/operations/reservations"}>View details <ChevronRight /></Link></div>
+          <div className="panel-title"><div><small>PERFORMANCE</small><h2>{admin ? "Reservation momentum" : "Your journey"}</h2></div><Link href="/dashboard/analytics">{admin ? "View intelligence" : "My insights"} <ChevronRight /></Link></div>
           <div className="bar-chart">{data.monthlyReservations.map(item => <div key={item.label}><span style={{ height: `${Math.max(8, item.value / maxChart * 100)}%` }}><i>{item.value}</i></span><small>{item.label}</small></div>)}</div>
         </section>
         <section className="attention-panel"><div className="panel-title"><div><small>NEEDS ATTENTION</small><h2>Service pulse</h2></div></div>

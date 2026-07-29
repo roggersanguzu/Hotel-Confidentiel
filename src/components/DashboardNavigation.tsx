@@ -30,6 +30,7 @@ const team: NavItem[] = [
   [MessageSquareText, "Guest feedback", "/dashboard/operations/feedback"],
 ];
 const guest: NavItem[] = [
+  [BarChart3, "My stay insights", "/dashboard/analytics"],
   [Sparkles, "Stay preferences", "/dashboard/guest/preferences"],
   [HeartHandshake, "Guest services", "/dashboard/guest/services"],
   [Truck, "Airport pickup", "/dashboard/operations/shuttle"],

@@ -18,7 +18,7 @@
 :root[data-theme="dark"] .concierge-messages{background:linear-gradient(#08251f,#061d18)}
 :root[data-theme="dark"] .analytics-page{background:#041813}
 :root[data-theme="dark"] .drawer-head img{filter:brightness(0) invert(1)}
-:root[data-theme="dark"] .booking-field strong,:root[data-theme="dark"] .booking-modal h2,:root[data-theme="dark"] .experience-card h3,:root[data-theme="dark"] .smart-grid h3,:root[data-theme="dark"] .intro-copy h2{color:#edf5f1}
+:root[data-theme="dark"] .booking-field strong,:root[data-theme="dark"] .experience-card h3,:root[data-theme="dark"] .smart-grid h3,:root[data-theme="dark"] .intro-copy h2{color:#edf5f1}
 :root[data-theme="dark"] .booking-field span,:root[data-theme="dark"] .booking-modal label,:root[data-theme="dark"] .experience-card p,:root[data-theme="dark"] .smart-grid p,:root[data-theme="dark"] .intro-copy>p:not(.eyebrow){color:#b8c6c0}
 :root[data-theme="dark"] .language-menu,:root[data-theme="dark"] .access-panel,:root[data-theme="dark"] .booking-modal{box-shadow:0 24px 65px #0009}
 :root[data-theme="dark"] .catalogue-copy,:root[data-theme="dark"] .spatial-info{color:#edf5f1}
@@ -26,5 +26,6 @@
 :root[data-theme="dark"] .inventory-note{background:#0d3028;color:#edf5f1}
 :root[data-theme="dark"] .service-grid article{border-color:#31534a}
 :root[data-theme="dark"] .profile-grid input:disabled{color:#91a49d;opacity:1}
+:root[data-theme="dark"] .booking-modal{background:#f3efe7;color:#10251f}:root[data-theme="dark"] .booking-modal h2{color:#0b1f1a}:root[data-theme="dark"] .booking-modal>p:not(.eyebrow),:root[data-theme="dark"] .booking-modal label{color:#485853}:root[data-theme="dark"] .booking-modal input,:root[data-theme="dark"] .booking-modal select{background:#fff;color:#10251f;border-color:#cfc8bb}:root[data-theme="dark"] .booking-modal .modal-close{color:#10251f}
 :root:not([data-theme="dark"]) .dash-side,:root:not([data-theme="dark"]) .analytics-page{color:#fff}
 @media(max-width:700px){.app-theme-control{top:auto;bottom:18px;left:18px;right:auto}.app-theme-control span{display:none}}
