@@ -23,6 +23,8 @@
   input[type="time"]:not(:disabled)
 ){cursor:pointer}
 
+button:not(:disabled),[role="button"]:not([aria-disabled="true"]),[role="link"]:not([aria-disabled="true"]){cursor:pointer!important}
+
 :where(
   .interactive-card,
   .depth-card,

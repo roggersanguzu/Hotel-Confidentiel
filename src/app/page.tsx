@@ -218,6 +218,7 @@ export default function Home() {
     const targets = document.querySelectorAll(".section-heading,.center-heading,.intro-art,.intro-copy,.room-card,.dining-heading,.dish-card,.experience-card,.events-card,.smart-grid a,.footer-top>div");
     targets.forEach((target, index) => {
       target.classList.add("scroll-reveal");
+      target.classList.add(["reveal-rise", "reveal-left", "reveal-right", "reveal-depth"][index % 4]);
       (target as HTMLElement).style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
     });
     const observer = new IntersectionObserver(entries => {
