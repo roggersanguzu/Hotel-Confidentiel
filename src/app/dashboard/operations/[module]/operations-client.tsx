@@ -11,7 +11,7 @@ function value(record: RecordData, key: string) {
   return "Not set";
 }
 
-export function OperationsClient({ module, initialRecords, admin }: { module: string; initialRecords: RecordData[]; admin: boolean }) {
+export function OperationsClient({ module, initialRecords, admin, initialPrompt = "" }: { module: string; initialRecords: RecordData[]; admin: boolean; initialPrompt?: string }) {
   const [records, setRecords] = useState(initialRecords);
   const [messages, setMessages] = useState<{ role: string; content: string }[]>([{ role: "assistant", content: "Welcome. I can help with rooms, hotel facilities, dining, travel to Arua and planning your stay." }]);
   const [busy, setBusy] = useState(false);
@@ -32,7 +32,7 @@ export function OperationsClient({ module, initialRecords, admin }: { module: st
     const data = await response.json();
     if (response.ok) setRecords(items => items.map(item => String(item._id) === id ? data : item));
   }
-  if (module === "concierge") return <section className="portal-concierge"><div className="chat-intro"><Bot /><h2>Your digital host</h2><p>Ask naturally. Important rates and availability are always confirmed by the hotel team.</p></div><div className="portal-messages">{messages.map((message, index) => <p key={index} className={message.role}>{message.content}</p>)}{busy && <p className="assistant">Thinking...</p>}</div><form onSubmit={ask}><input name="message" required placeholder="How may we help?" /><button><ArrowUp /></button></form></section>;
+  if (module === "concierge") return <section className="portal-concierge"><div className="chat-intro"><Bot /><h2>Your digital host</h2><p>Ask naturally. Important rates and availability are always confirmed by the hotel team.</p></div><div className="portal-messages">{messages.map((message, index) => <p key={index} className={message.role}>{message.content}</p>)}{busy && <p className="assistant">Thinking...</p>}</div><form onSubmit={ask}><input name="message" defaultValue={initialPrompt} required placeholder="How may we help?" /><button><ArrowUp /></button></form></section>;
   if (module === "blueprints") return <section className="blueprint-inbox">{records.length ? records.map((record, index) => {
     const guest = record.guest as { name?: string; email?: string } | undefined;
     const signals = [...(record.sensoryPreferences as string[] || []), ...(record.accessibilityRequirements as string[] || []), ...(record.dietaryRequirements as string[] || [])];

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  BarChart3, BedDouble, CalendarCheck, ClipboardCheck, ConciergeBell, CreditCard,
+  BarChart3, BedDouble, CalendarCheck, ClipboardCheck, Compass, ConciergeBell, CreditCard,
   HeartHandshake, Home, Menu, MessageSquareText, Settings2, Sparkles,
   Truck, UserCog, UserRound, Users, Utensils, Wrench, X,
 } from "lucide-react";
@@ -32,6 +32,7 @@ const team: NavItem[] = [
   [MessageSquareText, "Guest feedback", "/dashboard/operations/feedback"],
 ];
 const guest: NavItem[] = [
+  [Compass, "My journey", "/dashboard/guest/journey"],
   [BarChart3, "My stay insights", "/dashboard/analytics"],
   [Sparkles, "Stay preferences", "/dashboard/guest/preferences"],
   [HeartHandshake, "Guest services", "/dashboard/guest/services"],

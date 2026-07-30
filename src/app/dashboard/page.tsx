@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { redirect } from "next/navigation";
 import {
-  BarChart3, BedDouble, CalendarCheck, ChevronRight, ClipboardCheck, ConciergeBell,
+  BarChart3, BedDouble, CalendarCheck, ChevronRight, ClipboardCheck, Compass, ConciergeBell,
   BrushCleaning, CreditCard, HeartHandshake, LogOut, MessageSquareText, Settings2,
   ShieldCheck, Sparkles, Truck, UserCog, UserRound, Users, Utensils, Wrench,
 } from "lucide-react";
@@ -30,6 +30,7 @@ const adminModules = [
 ] as const;
 
 const guestModules = [
+  [Compass, "My journey", "Your next step, itinerary and stay controls", "/dashboard/guest/journey"],
   [CalendarCheck, "My stays", "Book and manage reservations", "/dashboard/operations/reservations"],
   [ClipboardCheck, "Digital check-in", "Prepare before arrival", "/dashboard/operations/check-ins"],
   [Sparkles, "Stay preferences", "Personalise every detail", "/dashboard/guest/preferences"],

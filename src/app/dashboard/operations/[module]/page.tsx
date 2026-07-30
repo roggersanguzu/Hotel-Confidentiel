@@ -37,10 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ module: s
   return { title: meta?.title || "Hotel Operations" };
 }
 
-export default async function OperationsPage({ params }: { params: Promise<{ module: string }> }) {
+export default async function OperationsPage({ params, searchParams }: { params: Promise<{ module: string }>; searchParams: Promise<{ prompt?: string }> }) {
   const session = await getSession();
   if (!session) redirect("/login");
   const { module } = await params;
+  const { prompt = "" } = await searchParams;
   const aliases: Record<string, string> = { bookings: "reservations", checkin: "check-ins", dining: "orders", "airport-pickup": "shuttle", "stay-blueprints": "blueprints" };
   if (aliases[module]) redirect(`/dashboard/operations/${aliases[module]}`);
   const meta = modules[module as keyof typeof modules];
@@ -63,6 +64,6 @@ export default async function OperationsPage({ params }: { params: Promise<{ mod
   const Icon = meta.icon;
   return <main className="operations-page">
     <header><Link href="/dashboard"><ArrowLeft /> Dashboard</Link><div className="operation-icon"><Icon /></div><div><small>{admin ? "LIVE HOTEL OPERATIONS" : "MY CONFIDENTIEL"}</small><h1>{meta.title}</h1><p>{meta.description}</p></div><span className="live-pill"><i /> Live</span></header>
-    <OperationsClient module={module} initialRecords={records} admin={admin} />
+    <OperationsClient module={module} initialRecords={records} admin={admin} initialPrompt={prompt.slice(0, 240)} />
   </main>;
 }
