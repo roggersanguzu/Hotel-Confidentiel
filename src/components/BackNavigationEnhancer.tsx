@@ -1,10 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export function BackNavigationEnhancer() {
   const router = useRouter();
+  const pathname = usePathname();
+  useEffect(() => {
+    const current = sessionStorage.getItem("hlc-current-path");
+    if (current && current !== pathname) sessionStorage.setItem("hlc-previous-path", current);
+    sessionStorage.setItem("hlc-current-path", pathname);
+  }, [pathname]);
   useEffect(() => {
     function handleBackLink(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -14,14 +20,10 @@ export function BackNavigationEnhancer() {
       const fallback = link.getAttribute("href");
       if (!fallback || fallback.startsWith("http") || fallback.startsWith("mailto:") || fallback.startsWith("tel:")) return;
       event.preventDefault();
-      let internalPreviousPage = false;
-      try {
-        internalPreviousPage = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
-      } catch {
-        internalPreviousPage = false;
-      }
+      const previousPath = sessionStorage.getItem("hlc-previous-path");
+      const internalPreviousPage = Boolean(previousPath && previousPath !== window.location.pathname);
       if (internalPreviousPage && window.history.length > 1) router.back();
-      else router.push(fallback);
+      else router.replace(fallback);
     }
     document.addEventListener("click", handleBackLink);
     return () => document.removeEventListener("click", handleBackLink);

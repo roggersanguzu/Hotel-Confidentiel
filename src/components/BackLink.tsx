@@ -10,14 +10,10 @@ export function BackLink({ fallback, children, className }: { fallback: string; 
   function goBack(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    let internalPreviousPage = false;
-    try {
-      internalPreviousPage = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
-    } catch {
-      internalPreviousPage = false;
-    }
+    const previousPath = sessionStorage.getItem("hlc-previous-path");
+    const internalPreviousPage = Boolean(previousPath && previousPath !== window.location.pathname);
     if (internalPreviousPage && window.history.length > 1) router.back();
-    else router.push(fallback);
+    else router.replace(fallback);
   }
   return <Link href={fallback} className={className} onClick={goBack}><ArrowLeft />{children}</Link>;
 }

@@ -6,10 +6,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BarChart3, BedDouble, CalendarCheck, ClipboardCheck, ConciergeBell, CreditCard,
-  HeartHandshake, Home, LogOut, Menu, MessageSquareText, Settings2, Sparkles,
+  HeartHandshake, Home, Menu, MessageSquareText, Settings2, Sparkles,
   Truck, UserCog, UserRound, Users, Utensils, Wrench, X,
 } from "lucide-react";
 import type { SessionUser } from "@/lib/auth";
+import { LogoutButton } from "@/components/LogoutButton";
 
 type NavItem = [typeof Home, string, string];
 const common: NavItem[] = [
@@ -63,7 +64,7 @@ export function DashboardNavigation({ user }: { user: SessionUser }) {
           return <Link className={active ? "active" : ""} href={href} key={`${href}-${label}`} onClick={() => setOpen(false)}><Icon /><span>{label}</span></Link>;
         })}
       </nav>
-      <footer><Link href="/" onClick={() => setOpen(false)}><Home /> Hotel website</Link><form action="/api/auth/logout" method="post"><button><LogOut /> Sign out</button></form></footer>
+      <footer><Link href="/" onClick={() => setOpen(false)}><Home /> Hotel website</Link><LogoutButton /></footer>
     </aside>
   </>;
 }
