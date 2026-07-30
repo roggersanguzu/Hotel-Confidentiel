@@ -197,7 +197,7 @@ export default function Home() {
   }, [theme, themeReady, largeText, highContrast]);
 
   useEffect(() => {
-    const targets = document.querySelectorAll(".section-heading,.center-heading,.intro-art,.intro-copy,.room-card,.experience-card,.events-card,.smart-grid article,.footer-top>div");
+    const targets = document.querySelectorAll(".section-heading,.center-heading,.intro-art,.intro-copy,.room-card,.dining-heading,.dish-card,.experience-card,.events-card,.smart-grid a,.footer-top>div");
     targets.forEach((target, index) => {
       target.classList.add("scroll-reveal");
       (target as HTMLElement).style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
@@ -320,6 +320,7 @@ export default function Home() {
         <div className="booking-field"><span>Guests</span><strong>2 guests, 1 room</strong><Users /></div>
         <button className="availability" onClick={() => setBookingOpen(true)}>Check availability <ArrowRight /></button>
       </section>
+      <div className="destination-ribbon" aria-hidden="true"><div><span>Authentic West Nile welcome</span><i>◆</i><span>Ugandan flavours</span><i>◆</i><span>84 distinctive rooms</span><i>◆</i><span>Ten minutes from Arua City</span><i>◆</i><span>Authentic West Nile welcome</span><i>◆</i><span>Ugandan flavours</span></div></div>
 
       <section className="intro section" id="about">
         <div className="intro-art">
@@ -346,7 +347,7 @@ export default function Home() {
         </div>
         <div className="room-grid">
           {rooms.map((room, index) => (
-            <article className="room-card" key={room.name}>
+            <article className="room-card interactive-card" key={room.name} role="link" tabIndex={0} aria-label={`Book ${room.name}`} onClick={() => { window.location.href = `/book?room=${room.name.toLowerCase().replaceAll(" ", "-")}`; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = `/book?room=${room.name.toLowerCase().replaceAll(" ", "-")}`; }}>
               <Image src={room.image} alt={room.name} fill sizes="(max-width: 800px) 90vw, 25vw" />
               <div className="room-overlay" />
               <span className="room-number">0{index + 1}</span>
@@ -356,7 +357,7 @@ export default function Home() {
                 <p><Users size={15} /> {room.capacity}</p>
                 <div><strong>{room.price}</strong><span> / {room.usd} per night</span></div>
               </div>
-              <button aria-label={`View ${room.name}`} onClick={() => setBookingOpen(true)}><ArrowRight /></button>
+              <button aria-label={`Book ${room.name}`} onClick={event => { event.stopPropagation(); window.location.href = `/book?room=${room.name.toLowerCase().replaceAll(" ", "-")}`; }}><ArrowRight /></button>
             </article>
           ))}
         </div>
@@ -370,7 +371,7 @@ export default function Home() {
           <p>From sunrise breakfast to late-night room service, our chefs pair local produce with confident, contemporary cooking. Available daily, around the clock.</p>
         </div>
         <div className="menu-grid">
-          {diningMenu.map((dish, index) => <article className="dish-card" key={dish.name}>
+          {diningMenu.map((dish, index) => <article className="dish-card interactive-card" key={dish.name} role="link" tabIndex={0} aria-label={`Order ${dish.name}`} onClick={() => { window.location.href = "/dashboard/guest/services"; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = "/dashboard/guest/services"; }}>
             <div className="dish-image"><Image src={dish.image} alt={dish.name} fill sizes="(max-width: 700px) 88vw, 24vw" /></div>
             <div className="dish-copy"><span>{dish.tag} · 0{index + 1}</span><h3>{dish.name}</h3><p>{dish.detail}</p><strong>{dish.price}</strong></div>
           </article>)}
@@ -385,7 +386,7 @@ export default function Home() {
         </div>
         <div className="experience-grid">
           {experiences.map(({ title, copy, image, icon: Icon }) => (
-            <article className="experience-card" id={title === "Poolside Serenity" ? "pool" : title === "Health Club" ? "wellness" : undefined} key={title}>
+            <article className="experience-card interactive-card" role="link" tabIndex={0} aria-label={`Explore ${title}`} onClick={event => { if (!(event.target as HTMLElement).closest("a")) (event.currentTarget.querySelector("a") as HTMLAnchorElement)?.click(); }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") (event.currentTarget.querySelector("a") as HTMLAnchorElement)?.click(); }} id={title === "Poolside Serenity" ? "pool" : title === "Health Club" ? "wellness" : undefined} key={title}>
               <div className="experience-image"><Image src={image} alt={title} fill sizes="(max-width: 700px) 90vw, 25vw" /></div>
               <span className="icon-box"><Icon /></span>
               <h3>{title}</h3><p>{copy}</p>
@@ -414,13 +415,13 @@ export default function Home() {
         </div>
         <div className="smart-grid">
           {[
-            [Sparkles, "AI Concierge", "Personal support, whenever you need it."],
-            [ShieldCheck, "Digital Check-in", "Arrive prepared and settle in sooner."],
-            [MessageCircle, "WhatsApp Service", "Hotel assistance in a conversation you know."],
-            [Heart, "Stay Preferences", "A room prepared around what matters to you."],
-          ].map(([Icon, title, copy]) => {
+            [Sparkles, "AI Concierge", "Personal support, whenever you need it.", "/dashboard/operations/concierge"],
+            [ShieldCheck, "Digital Check-in", "Arrive prepared and settle in sooner.", "/dashboard/operations/check-ins"],
+            [MessageCircle, "WhatsApp Service", "Hotel assistance in a conversation you know.", "https://wa.me/256708808182"],
+            [Heart, "Stay Preferences", "A room prepared around what matters to you.", "/dashboard/guest/preferences"],
+          ].map(([Icon, title, copy, href]) => {
             const ItemIcon = Icon as typeof Sparkles;
-            return <article key={title as string}><ItemIcon /><h3>{title as string}</h3><p>{copy as string}</p></article>;
+            return <a className="smart-card interactive-card" key={title as string} href={href as string}><article><ItemIcon /><h3>{title as string}</h3><p>{copy as string}</p><span>Explore <ArrowRight /></span></article></a>;
           })}
         </div>
       </section>
@@ -428,7 +429,7 @@ export default function Home() {
       <footer id="contact">
         <div className="footer-top">
           <div className="footer-brand"><Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={190} height={112} /><p>Find your bliss. Serenity, peace and warm Ugandan hospitality await.</p></div>
-          <div><h4>Explore</h4><a href="#stay">Accommodation</a><a href="#experiences">Restaurant</a><a href="#experiences">Swimming pool</a><a href="#events">Conferences & weddings</a></div>
+          <div><h4>Explore</h4><a href="#stay">Accommodation</a><a href="#dining">Restaurant</a><a href="#pool">Swimming pool</a><a href="#events">Conferences & weddings</a></div>
           <div><h4>Visit</h4><p>Pakwach Road, Eruba<br />P.O. Box 340020<br />Arua, Uganda</p><a href="/location">Map & directions →</a><a href="/virtual-tour">Official 360° tour →</a></div>
           <div><h4>Talk to us</h4><a href="tel:+256708808182"><Phone size={14} /> +256 708 808 182</a><a href="tel:+256761688181"><Phone size={14} /> +256 761 688 181</a><a href="mailto:reservations@hotelleconfidentiel.com">reservations@hotelleconfidentiel.com</a></div>
         </div>

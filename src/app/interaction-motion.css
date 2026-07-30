@@ -23,6 +23,9 @@ body,main,.site-header,.booking-strip,.intro,.experiences,.smart-stay,.login-pag
 .dish-card{transition:transform .45s var(--ease-luxury),box-shadow .45s;transform-style:preserve-3d}.dish-card:hover{transform:translateY(-9px);box-shadow:0 28px 60px #00120d66}
 .dish-card:nth-child(odd){animation:gentleFloat 7s ease-in-out infinite}.dish-card:nth-child(even){animation:gentleFloat 7s 1.4s ease-in-out infinite}
 @keyframes gentleFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.interactive-card{position:relative}.interactive-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#fff2 48%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease-luxury)}.interactive-card:hover:after{transform:translateX(120%)}
+.room-info{transition:transform .5s var(--ease-luxury)}.room-card:hover .room-info{transform:translateY(-8px)}
+.scroll-reveal{clip-path:inset(0 0 18% 0)}.scroll-reveal.in-view{clip-path:inset(0);transition-property:opacity,transform,clip-path}
 .experience-card:hover,.smart-grid article:hover,.executive-kpis article:hover,.operation-stats article:hover,.control-grid article:hover,.profile-grid>form:hover,.services-layout>form:hover,.request-history:hover{transform:translateY(-6px);box-shadow:0 20px 48px #0a2c2217}
 .text-link svg,.experience-card>a svg,.footer-top a{transition:transform .25s,color .25s}.text-link:hover svg,.experience-card>a:hover svg{transform:translateX(6px)}.footer-top a:hover{transform:translateX(4px)}
 .utility-button:hover,.menu-button:hover{color:#efd08f;transform:translateY(-2px) rotate(-4deg)}.access-panel{animation:dropdownEnter .32s var(--ease-luxury)}.access-panel>button:hover{padding-left:7px;color:#a27c40;background:var(--cream)}
@@ -37,4 +40,4 @@ body,main,.site-header,.booking-strip,.intro,.experiences,.smart-stay,.login-pag
 @keyframes megaEnter{from{opacity:0;transform:translateY(12px) scaleY(.96)}to{opacity:1;transform:none}}
 @keyframes modalEnter{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.locale-changing body main,.theme-changing body main,.preference-changing body main{opacity:1;transform:none;filter:none}.language-menu,.mega-menu,.access-panel,.booking-modal,.modal-backdrop,.hero-scenes .hero-image.active,.hero-scene-nav button.active span:after,.dish-card{animation:none!important}.hero-scenes .hero-image{transition:none}}
+@media(prefers-reduced-motion:reduce){.locale-changing body main,.theme-changing body main,.preference-changing body main{opacity:1;transform:none;filter:none}.language-menu,.mega-menu,.access-panel,.booking-modal,.modal-backdrop,.hero-scenes .hero-image.active,.hero-scene-nav button.active span:after,.dish-card,.destination-ribbon>div{animation:none!important}.hero-scenes .hero-image{transition:none}.scroll-reveal{clip-path:none}.interactive-card:after{display:none}}

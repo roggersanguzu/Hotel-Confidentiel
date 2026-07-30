@@ -21,6 +21,18 @@
 .modal-success{text-align:center;padding:28px 5px 4px}.modal-success>svg{width:44px;height:44px;color:var(--gold)}.modal-success h3{font-size:34px;margin:12px 0 8px}.modal-success p{font-family:var(--font-display);line-height:1.55}.booking-error{color:#a63b31!important;font-size:12px!important;margin:0}.submit-link:disabled{opacity:.65;cursor:wait}
 @media(max-width:1000px){.menu-grid{grid-template-columns:1fr 1fr}.dining-heading{grid-template-columns:1fr}.dish-image{height:300px}}
 @media(max-width:700px){.section{padding-block:64px}.center-heading h2{margin-bottom:34px}.dining-heading{margin-bottom:28px}.menu-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding-inline:24px;gap:12px}.dish-card{min-width:82vw;scroll-snap-align:center}.dish-image{height:245px}.dining-actions{align-items:stretch;flex-direction:column}.dining-event-link{align-self:center}.experience-image{height:290px}.footer-top{padding-bottom:35px}footer{padding-top:55px}}
+
+/* Fully interactive destination layer */
+.destination-ribbon{overflow:hidden;background:#c9a66b;color:#08251f;padding:11px 0}
+.destination-ribbon>div{width:max-content;display:flex;align-items:center;gap:30px;animation:ribbonTravel 28s linear infinite}
+.destination-ribbon span{font-size:8px;letter-spacing:.2em;text-transform:uppercase}.destination-ribbon i{font-size:7px;font-style:normal}
+.interactive-card{cursor:pointer}.interactive-card:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.smart-grid>a{display:block;border-left:1px solid #d8d0c1;border-bottom:1px solid #d8d0c1}
+.smart-grid>a article{height:100%;border:0}.smart-grid>a:nth-child(3),.smart-grid>a:nth-child(4){border-bottom:0}
+.smart-card article>span{display:flex;align-items:center;gap:7px;margin-top:17px;color:#9b763e;font-size:8px;text-transform:uppercase;letter-spacing:.14em}
+.smart-card article>span svg{width:13px}
+@keyframes ribbonTravel{to{transform:translateX(-50%)}}
+@media(max-width:700px){.smart-grid>a{border-left:0;border-bottom:1px solid #d8d0c1!important}.smart-grid>a:last-child{border-bottom:0!important}.smart-grid>a article{padding:28px 0}}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .event-actions{display:flex;flex-wrap:wrap;gap:10px}.event-actions .button{padding:0 16px;min-height:46px;font-size:9px;background:#ffffff08}.event-actions .button:hover{background:#fff;color:#12372f}@media(max-width:700px){.event-actions{align-items:stretch;flex-direction:column}.event-actions .button{width:100%}}
 
