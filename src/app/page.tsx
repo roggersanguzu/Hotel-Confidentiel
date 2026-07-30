@@ -4,18 +4,22 @@ import Image from "next/image";
 import {
   ArrowRight,
   Accessibility,
+  BriefcaseBusiness,
   CalendarDays,
+  Camera,
   ChevronDown,
   CirclePlay,
   Clock3,
   Dumbbell,
   Heart,
   MapPin,
+  Maximize2,
   Menu,
   MessageCircle,
   Moon,
   LogIn,
   Phone,
+  Plane,
   ShieldCheck,
   Sparkles,
   Star,
@@ -121,6 +125,20 @@ const heroScenes = [
   { src: "/images/events/wedding-01.jpg", position: "center 42%" },
 ];
 
+const immersiveScenes = [
+  { name: "Signature suite", image: "/images/room-gallery/01-penthouse.jpg", focus: "Your private world", detail: "Step into the scale, light and quiet of our signature accommodation." },
+  { name: "Pool terrace", image: "/images/experiences/pool.jpg", focus: "A slower afternoon", detail: "Look across the open-air pool terrace before choosing your place to unwind." },
+  { name: "All-day dining", image: "/images/experiences/restaurant-2.jpg", focus: "A table at any hour", detail: "Preview the atmosphere behind breakfast, dinner and 24-hour service." },
+  { name: "Celebrations", image: "/images/events/wedding-02.jpg", focus: "Picture the occasion", detail: "Explore how a gathering can feel before our events team shapes the details." },
+] as const;
+
+const stayMoods = [
+  { key: "restore", label: "Rest & restore", icon: Moon, room: "Presidential Suite", experience: "Pool, sauna and an unhurried breakfast", service: "Quiet-floor room and pillow preferences", image: "/images/rooms/presidential.jpg", href: "/book?room=presidential-suite" },
+  { key: "work", label: "Focus & work", icon: BriefcaseBusiness, room: "Executive Suite", experience: "A calm workspace with high-speed Wi-Fi", service: "Airport transfer and express check-in", image: "/images/rooms/executive.jpg", href: "/book?room=executive-suite" },
+  { key: "celebrate", label: "Meet & celebrate", icon: Sparkles, room: "Penthouse", experience: "Private dining and a tailored occasion", service: "Dedicated events planning", image: "/images/rooms/penthouse.jpg", href: "/events/request" },
+  { key: "explore", label: "Explore West Nile", icon: Plane, room: "Double Deluxe", experience: "Arua discoveries with a restful return", service: "Airport pickup and local concierge", image: "/images/rooms/double-deluxe.jpg", href: "/book?room=double-deluxe" },
+] as const;
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -138,6 +156,8 @@ export default function Home() {
   const [bookingResult, setBookingResult] = useState("");
   const [bookingError, setBookingError] = useState("");
   const [bookingBusy, setBookingBusy] = useState(false);
+  const [immersiveScene, setImmersiveScene] = useState(0);
+  const [stayMood, setStayMood] = useState(0);
   function tiltCard(event: React.PointerEvent<HTMLElement>) {
     if (event.pointerType === "touch") return;
     const card = event.currentTarget;
@@ -215,7 +235,7 @@ export default function Home() {
   }, [theme, themeReady, largeText, highContrast]);
 
   useEffect(() => {
-    const targets = document.querySelectorAll(".section-heading,.center-heading,.intro-art,.intro-copy,.room-card,.dining-heading,.dish-card,.experience-card,.events-card,.smart-grid a,.footer-top>div");
+    const targets = document.querySelectorAll(".section-heading,.center-heading,.intro-art,.intro-copy,.room-card,.dining-heading,.dish-card,.immersive-copy,.immersive-stage,.stay-compass-copy,.stay-recommendation,.experience-card,.events-card,.smart-grid a,.footer-top>div");
     targets.forEach((target, index) => {
       target.classList.add("scroll-reveal");
       target.classList.add(["reveal-rise", "reveal-left", "reveal-right", "reveal-depth"][index % 4]);
@@ -397,6 +417,52 @@ export default function Home() {
         </div>
         <div className="room-catalogue-link"><a className="button button-gold premium-book" href="/rooms"><span>Explore all rooms</span><ArrowRight /></a></div>
         <p className="rate-note">Published rates are shown as listed by the hotel and may change. Confirm your travel dates for live availability.</p>
+      </section>
+
+      <section className="immersive-discovery section" id="look-around">
+        <div className="immersive-copy">
+          <p className="eyebrow light"><span /> See before you stay</p>
+          <h2>Move through<br /><em>the moment.</em></h2>
+          <p>Choose a scene, then move across the image for a wider look. When you are ready, enter the hotel&apos;s verified panoramic collection for the complete 360° experience.</p>
+          <div className="immersive-tabs" role="tablist" aria-label="Choose a hotel scene">
+            {immersiveScenes.map((scene, index) => <button key={scene.name} role="tab" aria-selected={immersiveScene === index} onClick={() => setImmersiveScene(index)}><span>0{index + 1}</span>{scene.name}</button>)}
+          </div>
+          <a className="button button-gold" href="/virtual-tour"><Maximize2 /> Enter verified 360° tour <ArrowRight /></a>
+        </div>
+        <div className="immersive-stage" onPointerMove={event => {
+          if (event.pointerType === "touch") return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty("--panorama-x", `${Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100))}%`);
+        }} onPointerLeave={event => event.currentTarget.style.setProperty("--panorama-x", "50%")}>
+          {immersiveScenes.map((scene, index) => <Image key={scene.image} src={scene.image} alt={scene.name} fill sizes="(max-width: 900px) 100vw, 58vw" className={immersiveScene === index ? "active" : ""} style={{ objectPosition: "var(--panorama-x, 50%) center" }} />)}
+          <div className="immersive-shade" />
+          <div className="viewfinder" aria-hidden="true"><i /><span><Camera /> Move to look around</span><i /></div>
+          <div className="scene-caption"><small>{immersiveScenes[immersiveScene].name}</small><strong>{immersiveScenes[immersiveScene].focus}</strong><p>{immersiveScenes[immersiveScene].detail}</p></div>
+          <a href="/virtual-tour" aria-label="Open the full 360 degree hotel tour"><span>360°</span><Maximize2 /></a>
+        </div>
+      </section>
+
+      <section className="stay-compass section" id="stay-compass">
+        <div className="stay-compass-copy">
+          <p className="eyebrow"><span /> Your stay compass</p>
+          <h2>Not every guest<br /><em>travels the same.</em></h2>
+          <p>Tell us what brings you to Arua. We will connect the room, experience and thoughtful service that fit your rhythm.</p>
+          <div className="mood-options" role="tablist" aria-label="Choose the purpose of your stay">
+            {stayMoods.map((mood, index) => {
+              const MoodIcon = mood.icon;
+              return <button key={mood.key} role="tab" aria-selected={stayMood === index} onClick={() => setStayMood(index)}><MoodIcon /><span>{mood.label}</span><ArrowRight /></button>;
+            })}
+          </div>
+        </div>
+        <article className="stay-recommendation">
+          <div className="recommendation-image">{stayMoods.map((mood, index) => <Image key={mood.image} src={mood.image} alt="" fill sizes="(max-width: 800px) 100vw, 48vw" className={stayMood === index ? "active" : ""} />)}<span>Matched for you</span></div>
+          <div className="recommendation-details">
+            <small>YOUR CONFIDENTIEL MATCH</small>
+            <h3>{stayMoods[stayMood].room}</h3>
+            <dl><div><dt>Stay experience</dt><dd>{stayMoods[stayMood].experience}</dd></div><div><dt>Thoughtful extra</dt><dd>{stayMoods[stayMood].service}</dd></div></dl>
+            <div><a className="button button-gold" href={stayMoods[stayMood].href}>Start this stay <ArrowRight /></a><a className="text-link" href="/stay-blueprint">Personalise further <ArrowRight /></a></div>
+          </div>
+        </article>
       </section>
 
       <section className="experiences section" id="experiences">
