@@ -6,6 +6,7 @@ import "./concierge-enhancements.css";
 import "./dashboard-themes.css";
 import "./interaction-motion.css";
 import "./interaction-cursors.css";
+import "./creative-motion-50.css";
 import { I18nProvider } from "@/components/I18nProvider";
 import { AppThemeControl } from "@/components/AppThemeControl";
 import { BackNavigationEnhancer } from "@/components/BackNavigationEnhancer";
