@@ -41,6 +41,8 @@ export default async function OperationsPage({ params }: { params: Promise<{ mod
   const session = await getSession();
   if (!session) redirect("/login");
   const { module } = await params;
+  const aliases: Record<string, string> = { bookings: "reservations", checkin: "check-ins", dining: "orders", "airport-pickup": "shuttle", "stay-blueprints": "blueprints" };
+  if (aliases[module]) redirect(`/dashboard/operations/${aliases[module]}`);
   const meta = modules[module as keyof typeof modules];
   if (!meta) notFound();
   const admin = session.role !== "guest";
