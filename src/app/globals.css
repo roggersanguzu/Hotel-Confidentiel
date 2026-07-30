@@ -27,12 +27,14 @@
 .destination-ribbon>div{width:max-content;display:flex;align-items:center;gap:30px;animation:ribbonTravel 28s linear infinite}
 .destination-ribbon span{font-size:8px;letter-spacing:.2em;text-transform:uppercase}.destination-ribbon i{font-size:7px;font-style:normal}
 .interactive-card{cursor:pointer}.interactive-card:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.room-3d-badge{position:absolute!important;z-index:8;top:18px;right:18px;display:flex!important;align-items:center;gap:8px;padding:8px 10px;background:#082720cc;color:#efd292;font-size:7px!important;letter-spacing:.13em;text-transform:uppercase;backdrop-filter:blur(10px);border:1px solid #efd29255}.room-3d-badge:after{display:none!important}.cube-icon{width:13px;height:13px;position:relative;display:block;transform:rotate(-25deg) skewY(10deg);animation:cubeTurn 4s ease-in-out infinite}.cube-icon i{position:absolute;inset:2px;border:1px solid currentColor}.cube-icon i:nth-child(2){transform:translate(3px,-3px)}.cube-icon i:nth-child(3){transform:translate(1.5px,-1.5px)}
 .smart-grid>a{display:block;border-left:1px solid #d8d0c1;border-bottom:1px solid #d8d0c1}
 .smart-grid>a article{height:100%;border:0}.smart-grid>a:nth-child(3),.smart-grid>a:nth-child(4){border-bottom:0}
 .smart-card article>span{display:flex;align-items:center;gap:7px;margin-top:17px;color:#9b763e;font-size:8px;text-transform:uppercase;letter-spacing:.14em}
 .smart-card article>span svg{width:13px}
 @keyframes ribbonTravel{to{transform:translateX(-50%)}}
-@media(max-width:700px){.smart-grid>a{border-left:0;border-bottom:1px solid #d8d0c1!important}.smart-grid>a:last-child{border-bottom:0!important}.smart-grid>a article{padding:28px 0}}
+@keyframes cubeTurn{50%{transform:rotate(25deg) skewY(-8deg) scale(1.08)}}
+@media(max-width:700px){.smart-grid>a{border-left:0;border-bottom:1px solid #d8d0c1!important}.smart-grid>a:last-child{border-bottom:0!important}.smart-grid>a article{padding:28px 0}.room-card{height:auto!important;aspect-ratio:4/3}.room-3d-badge{top:12px;right:12px}}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .event-actions{display:flex;flex-wrap:wrap;gap:10px}.event-actions .button{padding:0 16px;min-height:46px;font-size:9px;background:#ffffff08}.event-actions .button:hover{background:#fff;color:#12372f}@media(max-width:700px){.event-actions{align-items:stretch;flex-direction:column}.event-actions .button{width:100%}}
 

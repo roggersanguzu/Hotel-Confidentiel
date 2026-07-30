@@ -135,6 +135,21 @@ export default function Home() {
   const [bookingResult, setBookingResult] = useState("");
   const [bookingError, setBookingError] = useState("");
   const [bookingBusy, setBookingBusy] = useState(false);
+  function tiltCard(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType === "touch") return;
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    card.style.setProperty("--tilt-x", `${(-y * 8).toFixed(2)}deg`);
+    card.style.setProperty("--tilt-y", `${(x * 10).toFixed(2)}deg`);
+    card.style.setProperty("--glare-x", `${((x + 0.5) * 100).toFixed(0)}%`);
+    card.style.setProperty("--glare-y", `${((y + 0.5) * 100).toFixed(0)}%`);
+  }
+  function resetTilt(event: React.PointerEvent<HTMLElement>) {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  }
   async function submitBooking(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBookingBusy(true);
@@ -347,10 +362,11 @@ export default function Home() {
         </div>
         <div className="room-grid">
           {rooms.map((room, index) => (
-            <article className="room-card interactive-card" key={room.name} role="link" tabIndex={0} aria-label={`Book ${room.name}`} onClick={() => { window.location.href = `/book?room=${room.name.toLowerCase().replaceAll(" ", "-")}`; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = `/book?room=${room.name.toLowerCase().replaceAll(" ", "-")}`; }}>
+            <article className="room-card interactive-card depth-card" key={room.name} role="link" tabIndex={0} aria-label={`Explore ${room.name} in 3D`} onPointerMove={tiltCard} onPointerLeave={resetTilt} onClick={event => { if (!(event.target as HTMLElement).closest("a,button")) window.location.href = `/rooms#${room.name.toLowerCase().replaceAll(" ", "-")}`; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = `/rooms#${room.name.toLowerCase().replaceAll(" ", "-")}`; }}>
               <Image src={room.image} alt={room.name} fill sizes="(max-width: 800px) 90vw, 25vw" />
               <div className="room-overlay" />
               <span className="room-number">0{index + 1}</span>
+              <a className="room-3d-badge" href="/virtual-tour" onClick={event => event.stopPropagation()}><span className="cube-icon"><i /><i /><i /></span> 3D / 360° view</a>
               <div className="room-info">
                 <small>{room.tag}</small>
                 <h3>{room.name}</h3>
@@ -371,7 +387,7 @@ export default function Home() {
           <p>From sunrise breakfast to late-night room service, our chefs pair local produce with confident, contemporary cooking. Available daily, around the clock.</p>
         </div>
         <div className="menu-grid">
-          {diningMenu.map((dish, index) => <article className="dish-card interactive-card" key={dish.name} role="link" tabIndex={0} aria-label={`Order ${dish.name}`} onClick={() => { window.location.href = "/dashboard/guest/services"; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = "/dashboard/guest/services"; }}>
+          {diningMenu.map((dish, index) => <article className="dish-card interactive-card depth-card" key={dish.name} role="link" tabIndex={0} aria-label={`Order ${dish.name}`} onPointerMove={tiltCard} onPointerLeave={resetTilt} onClick={() => { window.location.href = "/dashboard/guest/services"; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = "/dashboard/guest/services"; }}>
             <div className="dish-image"><Image src={dish.image} alt={dish.name} fill sizes="(max-width: 700px) 88vw, 24vw" /></div>
             <div className="dish-copy"><span>{dish.tag} · 0{index + 1}</span><h3>{dish.name}</h3><p>{dish.detail}</p><strong>{dish.price}</strong></div>
           </article>)}
@@ -386,7 +402,7 @@ export default function Home() {
         </div>
         <div className="experience-grid">
           {experiences.map(({ title, copy, image, icon: Icon }) => (
-            <article className="experience-card interactive-card" role="link" tabIndex={0} aria-label={`Explore ${title}`} onClick={event => { if (!(event.target as HTMLElement).closest("a")) (event.currentTarget.querySelector("a") as HTMLAnchorElement)?.click(); }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") (event.currentTarget.querySelector("a") as HTMLAnchorElement)?.click(); }} id={title === "Poolside Serenity" ? "pool" : title === "Health Club" ? "wellness" : undefined} key={title}>
+            <article className="experience-card interactive-card depth-card" role="link" tabIndex={0} aria-label={`Explore ${title}`} onPointerMove={tiltCard} onPointerLeave={resetTilt} onClick={event => { if (!(event.target as HTMLElement).closest("a")) (event.currentTarget.querySelector("a") as HTMLAnchorElement)?.click(); }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") (event.currentTarget.querySelector("a") as HTMLAnchorElement)?.click(); }} id={title === "Poolside Serenity" ? "pool" : title === "Health Club" ? "wellness" : undefined} key={title}>
               <div className="experience-image"><Image src={image} alt={title} fill sizes="(max-width: 700px) 90vw, 25vw" /></div>
               <span className="icon-box"><Icon /></span>
               <h3>{title}</h3><p>{copy}</p>
