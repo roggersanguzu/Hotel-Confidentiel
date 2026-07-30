@@ -30,7 +30,7 @@ export function LanguageSelector() {
     }, 140);
   }
   return <div className="language-selector" ref={root}>
-    <button className="language" onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open} aria-label="Select language"><Globe2 size={17} /> {locale.toUpperCase()} <ChevronDown size={14} /></button>
+    <button className="language" onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open} aria-label="Select language"><Globe2 size={17} /><span className="language-code">{locale.toUpperCase()}</span><ChevronDown size={14} /></button>
     {open && <div className="language-menu" role="listbox" aria-label="Languages">
       <small>SELECT LANGUAGE</small>
       {languages.map(language => <button key={language.code} role="option" aria-selected={locale === language.code} onClick={() => chooseLanguage(language.code)}>

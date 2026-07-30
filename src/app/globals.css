@@ -120,3 +120,17 @@ html.large-text{font-size:118%}html.high-contrast{filter:contrast(1.25)}body{tra
 @media(max-width:1050px){.immersive-discovery,.stay-compass{grid-template-columns:1fr}.immersive-copy,.stay-compass-copy{max-width:720px}.immersive-stage{height:600px}.stay-recommendation{max-width:850px}}
 @media(max-width:700px){.immersive-discovery,.stay-compass{gap:38px}.immersive-stage{height:72vh;min-height:480px;margin-inline:-24px}.scene-caption{bottom:24px;left:22px;max-width:calc(100% - 125px)}.scene-caption strong{font-size:27px}.scene-caption p{display:none}.immersive-stage>a{bottom:20px;height:68px;right:18px;width:68px}.immersive-stage>a span{font-size:19px}.viewfinder{width:86%}.viewfinder span{font-size:7px;padding:8px 10px}.stay-recommendation{grid-template-columns:1fr;margin-inline:-24px}.recommendation-image{min-height:390px}.recommendation-details{padding:30px 24px}.recommendation-details h3{font-size:32px}.immersive-copy h2,.stay-compass-copy h2{font-size:49px}}
 @media(prefers-reduced-motion:reduce){.immersive-stage>img,.recommendation-image img{transition:none}.viewfinder b{animation:none}}
+
+/* Keep decorative bleed inside the viewport and protect the mobile navigation trigger. */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+main{min-width:0}
+.site-header>.brand,.header-actions,.menu-button{flex-shrink:0}
+@media(max-width:700px){
+  .site-header{column-gap:8px}
+  .header-actions{min-width:0}
+  .menu-button{position:relative;z-index:2;width:36px;height:36px!important;justify-content:center!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:50%!important}
+}
+@media(max-width:380px){
+  .language-code{display:none}
+  .language-selector .language{gap:1px}
+}

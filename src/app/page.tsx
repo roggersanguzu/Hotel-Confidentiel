@@ -297,7 +297,7 @@ export default function Home() {
           <button className="utility-button accessibility-toggle" onClick={() => setAccessOpen(!accessOpen)} aria-expanded={accessOpen} aria-label="Open accessibility preferences"><Accessibility /></button>
           <a className="utility-button account-link" href="/login" aria-label="Guest sign in"><LogIn /></a>
           <button className="button button-gold compact premium-book" onClick={() => setBookingOpen(true)}><span>Book your stay</span><ArrowRight /></button>
-          <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu /></button>
+          <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-navigation"><Menu /></button>
         </div>
       </header>
 
@@ -310,7 +310,7 @@ export default function Home() {
       </aside>}
 
       <button className={`drawer-backdrop ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)} aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} />
-      <aside className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
+      <aside id="mobile-navigation" className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
         <div className="drawer-head"><Image src="/images/brand/logo.png" alt="Hotel Le' Confidentiel" width={132} height={73} style={{ width: 132, height: "auto" }} /><button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button></div>
         <p className="drawer-kicker">EXPLORE LE&apos; CONFIDENTIEL</p>
         <nav aria-label="Mobile navigation">
