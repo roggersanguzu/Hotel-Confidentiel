@@ -364,6 +364,20 @@ export default function Home() {
         <p className="rate-note">Published rates are shown as listed by the hotel and may change. Confirm your travel dates for live availability.</p>
       </section>
 
+      <section className="dining-showcase section" id="dining">
+        <div className="dining-heading">
+          <div><p className="eyebrow light"><span /> From our kitchen</p><h2>Uganda on the plate.<br /><em>The world at the table.</em></h2></div>
+          <p>From sunrise breakfast to late-night room service, our chefs pair local produce with confident, contemporary cooking. Available daily, around the clock.</p>
+        </div>
+        <div className="menu-grid">
+          {diningMenu.map((dish, index) => <article className="dish-card" key={dish.name}>
+            <div className="dish-image"><Image src={dish.image} alt={dish.name} fill sizes="(max-width: 700px) 88vw, 24vw" /></div>
+            <div className="dish-copy"><span>{dish.tag} · 0{index + 1}</span><h3>{dish.name}</h3><p>{dish.detail}</p><strong>{dish.price}</strong></div>
+          </article>)}
+        </div>
+        <div className="dining-actions"><a className="button button-gold premium-book" href="/dashboard/guest/services"><span>Order dining</span><ArrowRight /></a><a className="text-link dining-event-link" href="/events/request?type=private-dining">Plan private dining <ArrowRight /></a></div>
+      </section>
+
       <section className="experiences section" id="experiences">
         <div className="center-heading">
           <p className="eyebrow"><span /> More than a stay <span /></p>
@@ -379,20 +393,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="dining-showcase section" id="dining">
-        <div className="dining-heading">
-          <div><p className="eyebrow light"><span /> From our kitchen</p><h2>Uganda on the plate.<br /><em>The world at the table.</em></h2></div>
-          <p>From sunrise breakfast to late-night room service, our chefs pair local produce with confident, contemporary cooking. Available daily, around the clock.</p>
-        </div>
-        <div className="menu-grid">
-          {diningMenu.map((dish, index) => <article className="dish-card" key={dish.name}>
-            <div className="dish-image"><Image src={dish.image} alt={dish.name} fill sizes="(max-width: 700px) 88vw, 24vw" /></div>
-            <div className="dish-copy"><span>{dish.tag} · 0{index + 1}</span><h3>{dish.name}</h3><p>{dish.detail}</p><strong>{dish.price}</strong></div>
-          </article>)}
-        </div>
-        <div className="dining-actions"><a className="button button-gold premium-book" href="/dashboard/guest/services"><span>Order dining</span><ArrowRight /></a><a className="text-link dining-event-link" href="/events/request?type=private-dining">Plan private dining <ArrowRight /></a></div>
       </section>
 
       <section className="events" id="events">
