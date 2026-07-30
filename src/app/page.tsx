@@ -107,6 +107,13 @@ const experiences = [
   },
 ];
 
+const diningMenu = [
+  { name: "West Nile breakfast", detail: "Rolex, seasonal fruit, spiced breakfast potatoes and fresh juice", price: "UGX 38,000", image: "/images/events/dining-01.jpg", tag: "Morning" },
+  { name: "Arua garden tilapia", detail: "Chargrilled whole tilapia, cassava crisps, greens and citrus relish", price: "UGX 58,000", image: "/images/events/dining-02.jpg", tag: "Signature" },
+  { name: "Coffee-crusted fillet", detail: "Ugandan beef, fondant potato, garden vegetables and pepper jus", price: "UGX 72,000", image: "/images/events/dining-03.jpg", tag: "Chef's table" },
+  { name: "Tropical indulgence", detail: "Passion fruit crémeux, dark chocolate, coconut and vanilla", price: "UGX 32,000", image: "/images/experiences/restaurant-2.jpg", tag: "Dessert" },
+];
+
 const heroScenes = [
   { src: "/images/experiences/pool.jpg", position: "center 55%" },
   { src: "/images/experiences/restaurant-2.jpg", position: "center 52%" },
@@ -125,6 +132,31 @@ export default function Home() {
   const [highContrast, setHighContrast] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [heroScene, setHeroScene] = useState(0);
+  const [bookingResult, setBookingResult] = useState("");
+  const [bookingError, setBookingError] = useState("");
+  const [bookingBusy, setBookingBusy] = useState(false);
+  async function submitBooking(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBookingBusy(true);
+    setBookingError("");
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const room = rooms.find(item => item.name === values.room);
+    const roomSlug = room?.name.toLowerCase().replaceAll(" ", "-") || "suite-room";
+    try {
+      const response = await fetch("/api/booking-requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, roomSlug, guests: Number(values.guests) }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "We could not send your request.");
+      setBookingResult(data.reference);
+    } catch (error) {
+      setBookingError(error instanceof Error ? error.message : "We could not send your request.");
+    } finally {
+      setBookingBusy(false);
+    }
+  }
   function animatePreference(change: () => void) {
     document.documentElement.classList.add("preference-changing");
     window.setTimeout(() => {
@@ -208,7 +240,7 @@ export default function Home() {
             <a href="#experiences">Experience <ChevronDown size={12} /></a>
             <div className="mega-menu compact-menu">
               <div><small>At the hotel</small><h3>Every hour, considered.</h3><p>Dine, restore, swim or simply slow down.</p></div>
-              <div className="mega-links"><a href="#experiences">24/7 Restaurant</a><a href="#experiences">Swimming Pool</a><a href="#experiences">Health Club & Spa</a><a href="/virtual-tour">Official 360° tour</a></div>
+              <div className="mega-links"><a href="#dining">24/7 Restaurant</a><a href="#pool">Swimming Pool</a><a href="#wellness">Health Club & Spa</a><a href="/virtual-tour">Official 360° tour</a></div>
             </div>
           </div>
           <div className="nav-item">
@@ -248,7 +280,7 @@ export default function Home() {
           {[
             { key: "visit", label: "Visit", links: [["Hotel map & location", "/location"], ["Route from Arua City", "/location#routes"], ["Route from Arua Airport", "/location#routes"], ["Official 360° tour", "/virtual-tour"]] },
             { key: "stay", label: "Stay", links: [["All rooms & suites", "/rooms"], ["Book a room", "/book"], ["Penthouse", "/rooms"], ["Create account", "/register"]] },
-            { key: "experience", label: "Experience", links: [["Fine dining", "#experiences"], ["Swimming pool", "#experiences"], ["Health club & spa", "#experiences"], ["Smart stay", "#smart-stay"]] },
+            { key: "experience", label: "Experience", links: [["Fine dining", "#dining"], ["Swimming pool", "#pool"], ["Health club & spa", "#wellness"], ["Smart stay", "#smart-stay"]] },
             { key: "gather", label: "Gather", links: [["Conferences", "/events/request?type=conference"], ["Weddings", "/events/request?type=wedding"], ["Private dining", "/events/request?type=private-dining"], ["Request a proposal", "/events/request"]] },
           ].map(group => <div className={`drawer-group ${mobileGroup === group.key ? "expanded" : ""}`} key={group.key}>
             <button onClick={() => setMobileGroup(mobileGroup === group.key ? null : group.key)} aria-expanded={mobileGroup === group.key}>{group.label}<ChevronDown /></button>
@@ -339,14 +371,28 @@ export default function Home() {
         </div>
         <div className="experience-grid">
           {experiences.map(({ title, copy, image, icon: Icon }) => (
-            <article className="experience-card" key={title}>
+            <article className="experience-card" id={title === "Poolside Serenity" ? "pool" : title === "Health Club" ? "wellness" : undefined} key={title}>
               <div className="experience-image"><Image src={image} alt={title} fill sizes="(max-width: 700px) 90vw, 25vw" /></div>
               <span className="icon-box"><Icon /></span>
               <h3>{title}</h3><p>{copy}</p>
-              <a href="#contact">Discover more <ArrowRight /></a>
+              <a href={title === "24/7 Fine Dining" ? "#dining" : title === "Meet & Celebrate" ? "#events" : title === "Poolside Serenity" ? "#pool" : "#wellness"}>Discover more <ArrowRight /></a>
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="dining-showcase section" id="dining">
+        <div className="dining-heading">
+          <div><p className="eyebrow light"><span /> From our kitchen</p><h2>Uganda on the plate.<br /><em>The world at the table.</em></h2></div>
+          <p>From sunrise breakfast to late-night room service, our chefs pair local produce with confident, contemporary cooking. Available daily, around the clock.</p>
+        </div>
+        <div className="menu-grid">
+          {diningMenu.map((dish, index) => <article className="dish-card" key={dish.name}>
+            <div className="dish-image"><Image src={dish.image} alt={dish.name} fill sizes="(max-width: 700px) 88vw, 24vw" /></div>
+            <div className="dish-copy"><span>{dish.tag} · 0{index + 1}</span><h3>{dish.name}</h3><p>{dish.detail}</p><strong>{dish.price}</strong></div>
+          </article>)}
+        </div>
+        <div className="dining-actions"><a className="button button-gold premium-book" href="/dashboard/guest/services"><span>Order dining</span><ArrowRight /></a><a className="text-link dining-event-link" href="/events/request?type=private-dining">Plan private dining <ArrowRight /></a></div>
       </section>
 
       <section className="events" id="events">
@@ -398,14 +444,17 @@ export default function Home() {
             <p className="eyebrow"><span /> Your stay begins here</p>
             <h2>Reserve your room</h2>
             <p>Tell us your dates and our reservations team will confirm availability and the latest rate.</p>
-            <form onSubmit={(event) => event.preventDefault()}>
-              <label>Check in<input type="date" required /></label>
-              <label>Check out<input type="date" required /></label>
-              <label>Guests<select><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4+ guests</option></select></label>
-              <label>Room<select>{rooms.map((room) => <option key={room.name}>{room.name}</option>)}</select></label>
-              <label className="full">Email address<input type="email" placeholder="you@example.com" required /></label>
-              <a className="button button-gold full submit-link" href="mailto:reservations@hotelleconfidentiel.com?subject=Room reservation request">Continue with reservations <ArrowRight /></a>
-            </form>
+            {bookingResult ? <div className="modal-success"><ShieldCheck /><h3>Request received</h3><p>Booking reference <strong>{bookingResult}</strong>. The hotel team can now see it in the admin Reservations dashboard.</p><button className="button button-gold" onClick={() => setBookingOpen(false)}>Done</button></div> : <form onSubmit={submitBooking}>
+              <label>Check in<input name="checkIn" type="date" required /></label>
+              <label>Check out<input name="checkOut" type="date" required /></label>
+              <label>Guests<select name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option></select></label>
+              <label>Room<select name="room">{rooms.map((room) => <option key={room.name}>{room.name}</option>)}</select></label>
+              <label>Full name<input name="guestName" autoComplete="name" required /></label>
+              <label>Telephone<input name="phone" type="tel" autoComplete="tel" required /></label>
+              <label className="full">Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
+              {bookingError && <p className="booking-error full">{bookingError}</p>}
+              <button className="button button-gold full submit-link premium-book" disabled={bookingBusy}>{bookingBusy ? "Sending securely…" : "Send booking request"} <ArrowRight /></button>
+            </form>}
           </div>
         </div>
       )}

@@ -41,6 +41,7 @@ const dictionaries: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Sign in": "Se connecter", "Email address": "Adresse e-mail", "Password": "Mot de passe", "Enter your portal": "Accéder au portail",
     "Return to hotel": "Retour à l’hôtel", "GUEST & TEAM PORTAL": "PORTAIL CLIENTS ET ÉQUIPE", "Use your registered email to continue.": "Utilisez votre adresse e-mail enregistrée.",
     "Need assistance?": "Besoin d’aide ?", "Contact reservations": "Contacter les réservations", "Sign out": "Se déconnecter",
+    "Command centre": "Centre de commande", "Digital check-in": "Enregistrement numérique", "Dining": "Restauration", "Payments": "Paiements", "AI concierge": "Concierge IA", "Executive analytics": "Analyses exécutives", "Room inventory": "Inventaire des chambres", "Events": "Événements", "Housekeeping": "Entretien", "Maintenance": "Maintenance", "Airport shuttle": "Navette aéroport", "Guest feedback": "Avis des clients", "Profile & security": "Profil et sécurité", "Hotel website": "Site de l’hôtel", "Accounts & access": "Comptes et accès", "Platform control": "Contrôle de la plateforme",
     "Overview": "Vue d’ensemble", "Reservations": "Réservations", "Digital check-in": "Enregistrement numérique", "Dining orders": "Commandes restauration", "Concierge": "Concierge", "Hotel operations": "Opérations de l’hôtel"
   },
   es: {
@@ -69,7 +70,8 @@ const dictionaries: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Reset preferences": "Restablecer", "On": "Activado", "Off": "Desactivado", "Sign in": "Iniciar sesión", "Email address": "Correo electrónico", "Password": "Contraseña",
     "Enter your portal": "Entrar al portal", "Return to hotel": "Volver al hotel", "GUEST & TEAM PORTAL": "PORTAL DE HUÉSPEDES Y EQUIPO",
     "Use your registered email to continue.": "Usa tu correo registrado para continuar.", "Need assistance?": "¿Necesitas ayuda?", "Contact reservations": "Contactar reservas",
-    "Sign out": "Cerrar sesión", "Overview": "Resumen", "Reservations": "Reservas", "Dining orders": "Pedidos de restaurante", "Concierge": "Conserje", "Hotel operations": "Operaciones del hotel"
+    "Sign out": "Cerrar sesión", "Overview": "Resumen", "Reservations": "Reservas", "Dining orders": "Pedidos de restaurante", "Concierge": "Conserje", "Hotel operations": "Operaciones del hotel",
+    "Command centre": "Centro de control", "Digital check-in": "Registro digital", "Dining": "Restaurante", "Payments": "Pagos", "AI concierge": "Conserje IA", "Executive analytics": "Análisis ejecutivo", "Room inventory": "Inventario de habitaciones", "Events": "Eventos", "Housekeeping": "Limpieza", "Maintenance": "Mantenimiento", "Airport shuttle": "Traslado al aeropuerto", "Guest feedback": "Opiniones de huéspedes", "Profile & security": "Perfil y seguridad", "Hotel website": "Sitio web del hotel", "Accounts & access": "Cuentas y acceso", "Platform control": "Control de plataforma"
   },
   ar: {
     "Stay": "الإقامة", "Experience": "التجارب", "Gather": "المناسبات", "Our story": "قصتنا", "Smart stay": "الإقامة الذكية", "Contact": "اتصل بنا",
@@ -94,7 +96,8 @@ const dictionaries: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Reset preferences": "إعادة الضبط", "On": "مفعّل", "Off": "متوقف", "Sign in": "تسجيل الدخول", "Email address": "البريد الإلكتروني", "Password": "كلمة المرور",
     "Enter your portal": "الدخول إلى البوابة", "Return to hotel": "العودة إلى الفندق", "GUEST & TEAM PORTAL": "بوابة الضيوف والفريق",
     "Use your registered email to continue.": "استخدم بريدك الإلكتروني المسجل للمتابعة.", "Need assistance?": "هل تحتاج إلى مساعدة؟", "Contact reservations": "اتصل بالحجوزات",
-    "Sign out": "تسجيل الخروج", "Overview": "نظرة عامة", "Reservations": "الحجوزات", "Dining orders": "طلبات الطعام", "Concierge": "الكونسيرج", "Hotel operations": "عمليات الفندق"
+    "Sign out": "تسجيل الخروج", "Overview": "نظرة عامة", "Reservations": "الحجوزات", "Dining orders": "طلبات الطعام", "Concierge": "الكونسيرج", "Hotel operations": "عمليات الفندق",
+    "Command centre": "مركز القيادة", "Digital check-in": "تسجيل الوصول الرقمي", "Dining": "المطعم", "Payments": "المدفوعات", "AI concierge": "الكونسيرج الذكي", "Executive analytics": "التحليلات التنفيذية", "Room inventory": "مخزون الغرف", "Events": "الفعاليات", "Housekeeping": "خدمة الغرف", "Maintenance": "الصيانة", "Airport shuttle": "نقل المطار", "Guest feedback": "آراء الضيوف", "Profile & security": "الملف والأمان", "Hotel website": "موقع الفندق", "Accounts & access": "الحسابات والوصول", "Platform control": "التحكم بالمنصة"
   }
 };
 

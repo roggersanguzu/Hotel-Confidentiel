@@ -10,7 +10,7 @@ export function BackgroundAmbience() {
   useEffect(() => {
     const player = audio.current;
     if (!player) return;
-    player.volume = 0.2;
+    player.volume = window.matchMedia("(max-width: 700px)").matches ? 0.28 : 0.24;
     const startAfterInteraction = (event: PointerEvent) => {
       if (
         (event.target as Element | null)?.closest(".ambience-control") ||
@@ -59,7 +59,7 @@ export function BackgroundAmbience() {
         ref={audio}
         src="/audio/long-trail-kevin-macleod.ogg"
         loop
-        preload="none"
+        preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
