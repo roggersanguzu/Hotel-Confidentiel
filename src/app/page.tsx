@@ -355,6 +355,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="dining-showcase section" id="dining">
+        <div className="dining-heading">
+          <div><p className="eyebrow light"><span /> From our kitchen</p><h2>Uganda on the plate.<br /><em>The world at the table.</em></h2></div>
+          <p>From sunrise breakfast to late-night room service, our chefs pair local produce with confident, contemporary cooking. Available daily, around the clock.</p>
+        </div>
+        <div className="menu-grid">
+          {diningMenu.map((dish, index) => <article className="dish-card interactive-card depth-card" key={dish.name} role="link" tabIndex={0} aria-label={`Order ${dish.name}`} onPointerMove={tiltCard} onPointerLeave={resetTilt} onClick={() => { window.location.href = "/dashboard/guest/services"; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = "/dashboard/guest/services"; }}>
+            <div className="dish-image"><Image src={dish.image} alt={dish.name} fill sizes="(max-width: 700px) 88vw, 24vw" /></div>
+            <div className="dish-copy"><span>{dish.tag} · 0{index + 1}</span><h3>{dish.name}</h3><p>{dish.detail}</p><strong>{dish.price}</strong></div>
+          </article>)}
+        </div>
+        <div className="dining-actions"><a className="button button-gold premium-book" href="/dashboard/guest/services"><span>Order dining</span><ArrowRight /></a><a className="text-link dining-event-link" href="/events/request?type=private-dining">Plan private dining <ArrowRight /></a></div>
+      </section>
+
       <section className="rooms section" id="stay">
         <div className="section-heading">
           <div><p className="eyebrow light"><span /> Suites & rooms</p><h2>Rest, beautifully.</h2></div>
@@ -379,20 +393,6 @@ export default function Home() {
         </div>
         <div className="room-catalogue-link"><a className="button button-gold premium-book" href="/rooms"><span>Explore all rooms</span><ArrowRight /></a></div>
         <p className="rate-note">Published rates are shown as listed by the hotel and may change. Confirm your travel dates for live availability.</p>
-      </section>
-
-      <section className="dining-showcase section" id="dining">
-        <div className="dining-heading">
-          <div><p className="eyebrow light"><span /> From our kitchen</p><h2>Uganda on the plate.<br /><em>The world at the table.</em></h2></div>
-          <p>From sunrise breakfast to late-night room service, our chefs pair local produce with confident, contemporary cooking. Available daily, around the clock.</p>
-        </div>
-        <div className="menu-grid">
-          {diningMenu.map((dish, index) => <article className="dish-card interactive-card depth-card" key={dish.name} role="link" tabIndex={0} aria-label={`Order ${dish.name}`} onPointerMove={tiltCard} onPointerLeave={resetTilt} onClick={() => { window.location.href = "/dashboard/guest/services"; }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") window.location.href = "/dashboard/guest/services"; }}>
-            <div className="dish-image"><Image src={dish.image} alt={dish.name} fill sizes="(max-width: 700px) 88vw, 24vw" /></div>
-            <div className="dish-copy"><span>{dish.tag} · 0{index + 1}</span><h3>{dish.name}</h3><p>{dish.detail}</p><strong>{dish.price}</strong></div>
-          </article>)}
-        </div>
-        <div className="dining-actions"><a className="button button-gold premium-book" href="/dashboard/guest/services"><span>Order dining</span><ArrowRight /></a><a className="text-link dining-event-link" href="/events/request?type=private-dining">Plan private dining <ArrowRight /></a></div>
       </section>
 
       <section className="experiences section" id="experiences">
