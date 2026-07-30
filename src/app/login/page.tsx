@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, X } from "lucide-react";
 import { BackLink } from "@/components/BackLink";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import "./login.css";
 
@@ -15,6 +15,19 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [welcomeName, setWelcomeName] = useState("");
+
+  useEffect(() => {
+    const createdName = sessionStorage.getItem("account-created");
+    if (!createdName) return;
+    sessionStorage.removeItem("account-created");
+    const showTimer = window.setTimeout(() => setWelcomeName(createdName), 0);
+    const hideTimer = window.setTimeout(() => setWelcomeName(""), 6500);
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,6 +45,11 @@ export default function LoginPage() {
   }
 
   return <main className="login-page">
+    {welcomeName && <div className="account-toast" role="status" aria-live="polite">
+      <CheckCircle2 />
+      <span><strong>Welcome, {welcomeName.split(" ")[0]}!</strong><small>Your guest account has been created. Please sign in to continue.</small></span>
+      <button type="button" onClick={() => setWelcomeName("")} aria-label="Dismiss account confirmation"><X /></button>
+    </div>}
     <section className="login-visual">
       <Image src="/images/experiences/pool.jpg" alt="Hotel Le' Confidentiel pool terrace" fill priority sizes="55vw" />
       <div className="login-shade" />

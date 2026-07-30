@@ -5,18 +5,23 @@ import Link from "next/link";
 import { ArrowRight, LockKeyhole, Mail, Phone, UserRound } from "lucide-react";
 import { BackLink } from "@/components/BackLink";
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import "../login/login.css";
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setLoading(true); setError("");
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
     const response = await fetch("/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
     const result = await response.json();
     if (!response.ok) { setError(result.error); setLoading(false); return; }
-    window.location.href = "/dashboard";
+    form.reset();
+    sessionStorage.setItem("account-created", result.name || "Guest");
+    router.replace("/login?welcome=1");
   }
   return <main className="login-page register-page">
     <section className="login-visual"><Image src="/images/rooms/executive.jpg" alt="Executive room at Hotel Le' Confidentiel" fill priority sizes="55vw" /><div className="login-shade" /><BackLink fallback="/">Return to hotel</BackLink><div><p>YOUR CONFIDENTIEL JOURNEY</p><h1>Make every stay<br /><em>feel like yours.</em></h1><span>Save preferences, manage reservations and enjoy a more personal welcome.</span></div></section>
