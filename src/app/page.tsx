@@ -383,7 +383,7 @@ export default function Home() {
               <Image src={room.image} alt={room.name} fill sizes="(max-width: 800px) 90vw, 25vw" />
               <div className="room-overlay" />
               <span className="room-number">0{index + 1}</span>
-              <a className="room-3d-badge" href="/virtual-tour" onClick={event => event.stopPropagation()}><span className="cube-icon"><i /><i /><i /></span> 3D / 360° view</a>
+              <a className="room-3d-badge" href="/virtual-tour" onClick={event => event.stopPropagation()}><span className="cube-icon"><i /><i /><i /></span> Explore 3D / 360°</a>
               <div className="room-info">
                 <small>{room.tag}</small>
                 <h3>{room.name}</h3>
