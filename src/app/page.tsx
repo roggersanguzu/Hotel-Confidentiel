@@ -6,7 +6,6 @@ import {
   Accessibility,
   BriefcaseBusiness,
   CalendarDays,
-  Camera,
   ChevronDown,
   CirclePlay,
   Clock3,
@@ -429,14 +428,20 @@ export default function Home() {
           </div>
           <a className="button button-gold" href="/virtual-tour"><Maximize2 /> Enter verified 360° tour <ArrowRight /></a>
         </div>
-        <div className="immersive-stage" onPointerMove={event => {
-          if (event.pointerType === "touch") return;
+        <div className="immersive-stage" onPointerDown={event => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          event.currentTarget.classList.add("dragging");
+        }} onPointerMove={event => {
+          if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
           const bounds = event.currentTarget.getBoundingClientRect();
           event.currentTarget.style.setProperty("--panorama-x", `${Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100))}%`);
-        }} onPointerLeave={event => event.currentTarget.style.setProperty("--panorama-x", "50%")}>
+        }} onPointerUp={event => {
+          event.currentTarget.releasePointerCapture(event.pointerId);
+          event.currentTarget.classList.remove("dragging");
+        }} onPointerCancel={event => event.currentTarget.classList.remove("dragging")}>
           {immersiveScenes.map((scene, index) => <Image key={scene.image} src={scene.image} alt={scene.name} fill sizes="(max-width: 900px) 100vw, 58vw" className={immersiveScene === index ? "active" : ""} style={{ objectPosition: "var(--panorama-x, 50%) center" }} />)}
           <div className="immersive-shade" />
-          <div className="viewfinder" aria-hidden="true"><i /><span><Camera /> Move to look around</span><i /></div>
+          <div className="viewfinder" aria-hidden="true"><i /><span><b>Click and drag to move around</b></span><i /></div>
           <div className="scene-caption"><small>{immersiveScenes[immersiveScene].name}</small><strong>{immersiveScenes[immersiveScene].focus}</strong><p>{immersiveScenes[immersiveScene].detail}</p></div>
           <a href="/virtual-tour" aria-label="Open the full 360 degree hotel tour"><span>360°</span><Maximize2 /></a>
         </div>
