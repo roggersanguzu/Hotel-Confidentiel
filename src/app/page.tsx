@@ -438,7 +438,7 @@ export default function Home() {
             [Sparkles, "AI Concierge", "Personal support, whenever you need it.", "/dashboard/operations/concierge"],
             [ShieldCheck, "Digital Check-in", "Arrive prepared and settle in sooner.", "/dashboard/operations/check-ins"],
             [MessageCircle, "WhatsApp Service", "Hotel assistance in a conversation you know.", "https://wa.me/256708808182"],
-            [Heart, "Stay Preferences", "A room prepared around what matters to you.", "/dashboard/guest/preferences"],
+            [Heart, "Stay Blueprint", "Design your sleep, privacy, arrival and sensory comfort.", "/stay-blueprint"],
           ].map(([Icon, title, copy, href]) => {
             const ItemIcon = Icon as typeof Sparkles;
             return <a className="smart-card interactive-card" key={title as string} href={href as string}><article><ItemIcon /><h3>{title as string}</h3><p>{copy as string}</p><span>Explore <ArrowRight /></span></article></a>;

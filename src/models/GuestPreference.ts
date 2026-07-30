@@ -13,6 +13,10 @@ const GuestPreferenceSchema = new Schema({
   airportPickup: Boolean,
   celebration: { occasion: String, date: Date, notes: String },
   communicationChannel: { type: String, enum: ["email", "whatsapp", "sms"], default: "email" },
+  stayIntent: { type: String, enum: ["restore", "focus", "celebrate", "explore"] },
+  privacyLevel: { type: String, enum: ["private", "balanced", "social"] },
+  expectedArrival: String,
+  sensoryPreferences: [String],
 }, { timestamps: true });
 
 export const GuestPreference = models.GuestPreference || model("GuestPreference", GuestPreferenceSchema);

@@ -23,6 +23,7 @@ const common: NavItem[] = [
 ];
 const team: NavItem[] = [
   [BarChart3, "Executive analytics", "/dashboard/analytics"],
+  [HeartHandshake, "Stay blueprints", "/dashboard/operations/blueprints"],
   [BedDouble, "Room inventory", "/dashboard/rooms"],
   [Users, "Events", "/dashboard/operations/events"],
   [Sparkles, "Housekeeping", "/dashboard/operations/housekeeping"],

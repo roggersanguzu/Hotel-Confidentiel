@@ -10,6 +10,9 @@ const schema = z.object({
   allergies: z.array(z.string()).max(20).default([]), accessibilityRequirements: z.array(z.string()).max(20).default([]),
   housekeepingSchedule: z.string().max(80).optional(), minibarPreferences: z.array(z.string()).max(20).default([]),
   airportPickup: z.boolean().default(false), communicationChannel: z.enum(["email", "whatsapp", "sms"]).default("email"),
+  stayIntent: z.enum(["restore", "focus", "celebrate", "explore"]).optional(),
+  privacyLevel: z.enum(["private", "balanced", "social"]).optional(), expectedArrival: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+  sensoryPreferences: z.array(z.string()).max(20).optional(),
 });
 
 export async function GET() {

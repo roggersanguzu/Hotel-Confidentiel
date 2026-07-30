@@ -9,5 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/events/request`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/virtual-tour`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/location`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/stay-blueprint`, changeFrequency: "monthly", priority: 0.85 },
   ];
 }
