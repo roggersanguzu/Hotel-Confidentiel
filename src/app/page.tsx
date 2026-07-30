@@ -132,6 +132,9 @@ export default function Home() {
   const [highContrast, setHighContrast] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [heroScene, setHeroScene] = useState(0);
+  const [quickCheckIn, setQuickCheckIn] = useState("");
+  const [quickCheckOut, setQuickCheckOut] = useState("");
+  const [quickGuests, setQuickGuests] = useState("2");
   const [bookingResult, setBookingResult] = useState("");
   const [bookingError, setBookingError] = useState("");
   const [bookingBusy, setBookingBusy] = useState(false);
@@ -330,9 +333,9 @@ export default function Home() {
       </section>
 
       <section className="booking-strip" aria-label="Check room availability">
-        <div className="booking-field"><span>Check in</span><strong>Choose date</strong><CalendarDays /></div>
-        <div className="booking-field"><span>Check out</span><strong>Choose date</strong><CalendarDays /></div>
-        <div className="booking-field"><span>Guests</span><strong>2 guests, 1 room</strong><Users /></div>
+        <label className="booking-field"><span>Check in</span><input aria-label="Choose check-in date" type="date" min={new Date().toISOString().slice(0, 10)} value={quickCheckIn} onChange={event => { setQuickCheckIn(event.target.value); if (quickCheckOut && quickCheckOut <= event.target.value) setQuickCheckOut(""); }} /><CalendarDays /></label>
+        <label className="booking-field"><span>Check out</span><input aria-label="Choose check-out date" type="date" min={quickCheckIn || new Date().toISOString().slice(0, 10)} value={quickCheckOut} onChange={event => setQuickCheckOut(event.target.value)} /><CalendarDays /></label>
+        <label className="booking-field"><span>Guests</span><select aria-label="Choose number of guests" value={quickGuests} onChange={event => setQuickGuests(event.target.value)}><option value="1">1 guest, 1 room</option><option value="2">2 guests, 1 room</option><option value="3">3 guests, 1 room</option></select><Users /></label>
         <button className="availability" onClick={() => setBookingOpen(true)}>Check availability <ArrowRight /></button>
       </section>
       <div className="destination-ribbon" aria-hidden="true"><div><span>Authentic West Nile welcome</span><i>◆</i><span>Ugandan flavours</span><i>◆</i><span>84 distinctive rooms</span><i>◆</i><span>Ten minutes from Arua City</span><i>◆</i><span>Authentic West Nile welcome</span><i>◆</i><span>Ugandan flavours</span></div></div>
@@ -413,7 +416,7 @@ export default function Home() {
       </section>
 
       <section className="events" id="events">
-        <Image src="/images/experiences/wedding.jpg" alt="A wedding celebration at Hotel Le' Confidentiel" fill sizes="100vw" loading="eager" />
+        <Image src="/images/experiences/wedding.jpg" alt="A wedding celebration at Hotel Le' Confidentiel" fill sizes="100vw" />
         <div className="events-overlay" />
         <div className="events-card">
           <p className="eyebrow light"><span /> Unforgettable occasions</p>
@@ -462,9 +465,9 @@ export default function Home() {
             <h2>Reserve your room</h2>
             <p>Tell us your dates and our reservations team will confirm availability and the latest rate.</p>
             {bookingResult ? <div className="modal-success"><ShieldCheck /><h3>Request received</h3><p>Booking reference <strong>{bookingResult}</strong>. The hotel team can now see it in the admin Reservations dashboard.</p><button className="button button-gold" onClick={() => setBookingOpen(false)}>Done</button></div> : <form onSubmit={submitBooking}>
-              <label>Check in<input name="checkIn" type="date" required /></label>
-              <label>Check out<input name="checkOut" type="date" required /></label>
-              <label>Guests<select name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option></select></label>
+              <label>Check in<input name="checkIn" type="date" min={new Date().toISOString().slice(0, 10)} value={quickCheckIn} onChange={event => setQuickCheckIn(event.target.value)} required /></label>
+              <label>Check out<input name="checkOut" type="date" min={quickCheckIn || new Date().toISOString().slice(0, 10)} value={quickCheckOut} onChange={event => setQuickCheckOut(event.target.value)} required /></label>
+              <label>Guests<select name="guests" value={quickGuests} onChange={event => setQuickGuests(event.target.value)}><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option></select></label>
               <label>Room<select name="room">{rooms.map((room) => <option key={room.name}>{room.name}</option>)}</select></label>
               <label>Full name<input name="guestName" autoComplete="name" required /></label>
               <label>Telephone<input name="phone" type="tel" autoComplete="tel" required /></label>

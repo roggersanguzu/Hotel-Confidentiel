@@ -35,6 +35,14 @@
 @keyframes ribbonTravel{to{transform:translateX(-50%)}}
 @keyframes cubeTurn{50%{transform:rotate(25deg) skewY(-8deg) scale(1.08)}}
 @media(max-width:700px){.smart-grid>a{border-left:0;border-bottom:1px solid #d8d0c1!important}.smart-grid>a:last-child{border-bottom:0!important}.smart-grid>a article{padding:28px 0}.room-card{height:auto!important;aspect-ratio:4/3}.room-3d-badge{top:12px;right:12px}}
+
+/* Real availability controls and below-the-fold rendering efficiency */
+.booking-field{padding:22px 30px;cursor:pointer}
+.booking-field input,.booking-field select{display:block;width:calc(100% - 24px);border:0;background:transparent;color:var(--ink);font-family:var(--font-display);font-size:17px;margin-top:5px;padding:0;outline:0;cursor:pointer}
+.booking-field input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}
+.booking-field svg{pointer-events:none;bottom:27px}
+.intro,.dining-showcase,.rooms,.experiences,.events,.smart-stay,body>footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+@media(max-width:700px){.booking-field{padding:16px}.booking-field input,.booking-field select{font-size:14px;width:calc(100% - 18px)}.booking-field svg{right:12px;bottom:21px;width:15px}}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .event-actions{display:flex;flex-wrap:wrap;gap:10px}.event-actions .button{padding:0 16px;min-height:46px;font-size:9px;background:#ffffff08}.event-actions .button:hover{background:#fff;color:#12372f}@media(max-width:700px){.event-actions{align-items:stretch;flex-direction:column}.event-actions .button{width:100%}}
 
