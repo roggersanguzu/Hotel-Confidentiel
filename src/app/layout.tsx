@@ -9,7 +9,6 @@ import "./interaction-cursors.css";
 import "./creative-motion-50.css";
 import { I18nProvider } from "@/components/I18nProvider";
 import { AppThemeControl } from "@/components/AppThemeControl";
-import { BackNavigationEnhancer } from "@/components/BackNavigationEnhancer";
 import { ScrollExperience } from "@/components/ScrollExperience";
 
 const display = Cormorant_Garamond({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] });
@@ -53,5 +52,5 @@ const hotelStructuredData = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelStructuredData) }} /><I18nProvider><AppThemeControl /><BackNavigationEnhancer /><ScrollExperience />{children}</I18nProvider></body></html>;
+  return <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelStructuredData) }} /><I18nProvider><AppThemeControl /><ScrollExperience />{children}</I18nProvider></body></html>;
 }
