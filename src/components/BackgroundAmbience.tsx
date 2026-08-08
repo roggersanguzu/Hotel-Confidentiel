@@ -10,11 +10,12 @@ export function BackgroundAmbience() {
   useEffect(() => {
     const player = audio.current;
     if (!player) return;
-    player.volume = window.matchMedia("(max-width: 700px)").matches ? 0.28 : 0.24;
+    const isMobile = window.matchMedia("(max-width: 700px)").matches;
+    player.volume = isMobile ? 0.28 : 0.24;
     const startAfterInteraction = (event: PointerEvent) => {
       if (
         (event.target as Element | null)?.closest(".ambience-control") ||
-        localStorage.getItem("hlc-ambience") === "off"
+        (!isMobile && localStorage.getItem("hlc-ambience") === "off")
       )
         return;
       player
@@ -23,7 +24,9 @@ export function BackgroundAmbience() {
         .catch(() => undefined);
       document.removeEventListener("pointerdown", startAfterInteraction);
     };
-    if (localStorage.getItem("hlc-ambience") !== "off") {
+    // Mobile browsers may defer autoplay until the first gesture. Always make
+    // the attempt on mobile, then resume at that first gesture when required.
+    if (isMobile || localStorage.getItem("hlc-ambience") !== "off") {
       player
         .play()
         .then(() => setPlaying(true))
@@ -59,6 +62,7 @@ export function BackgroundAmbience() {
         ref={audio}
         src="/audio/long-trail-kevin-macleod.ogg"
         loop
+        playsInline
         preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}

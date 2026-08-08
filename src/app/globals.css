@@ -119,6 +119,23 @@ html.large-text{font-size:118%}html.high-contrast{filter:contrast(1.25)}body{tra
 
 @media(max-width:1050px){.immersive-discovery,.stay-compass{grid-template-columns:1fr}.immersive-copy,.stay-compass-copy{max-width:720px}.immersive-stage{height:600px}.stay-recommendation{max-width:850px}}
 @media(max-width:700px){.immersive-discovery,.stay-compass{gap:38px}.immersive-stage{height:72vh;min-height:480px;margin-inline:-24px}.scene-caption{bottom:24px;left:22px;max-width:calc(100% - 125px)}.scene-caption strong{font-size:27px}.scene-caption p{display:none}.immersive-stage>a{bottom:20px;height:68px;right:18px;width:68px}.immersive-stage>a span{font-size:19px}.viewfinder{width:86%}.viewfinder span{font-size:7px;padding:8px 10px}.stay-recommendation{grid-template-columns:1fr;margin-inline:-24px}.recommendation-image{min-height:390px}.recommendation-details{padding:30px 24px}.recommendation-details h3{font-size:32px}.immersive-copy h2,.stay-compass-copy h2{font-size:49px}}
+
+/* Keep the compact mobile header usable and let feature content flow vertically. */
+@media(max-width:700px){
+  .header-actions{gap:7px}
+  .header-actions .utility-button{width:32px;height:32px}
+  .language-selector .language{min-width:48px;height:32px;padding:0 5px;gap:3px}
+  .menu-button{margin-left:1px}
+  .hero h1{font-size:clamp(40px,12vw,50px);line-height:.92}
+  .dining-heading h2,.section-heading h2,.immersive-copy h2,.stay-compass-copy h2,.center-heading h2{font-size:clamp(38px,11vw,45px);line-height:.98}
+  .menu-grid{display:grid;grid-template-columns:1fr;overflow:visible;margin-inline:0;padding-inline:0;gap:18px}
+  .dish-card{min-width:0;width:100%}
+  .dish-image{height:auto;aspect-ratio:4/3}
+}
+@media(max-width:380px){
+  .header-actions{gap:4px}
+  .language-selector .language{min-width:42px;padding-inline:3px}
+}
 @media(prefers-reduced-motion:reduce){.immersive-stage>img,.recommendation-image img{transition:none}.viewfinder b{animation:none}}
 
 /* Keep decorative bleed inside the viewport and protect the mobile navigation trigger. */
